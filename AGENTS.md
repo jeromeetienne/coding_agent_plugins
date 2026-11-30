@@ -29,7 +29,7 @@ The skill reads the repository-specific values below.
   - Comment on an issue: `gh issue comment <number> --body-file <file>`.
   - Create an issue: `gh issue create --title <title> --body-file <file>`.
   - Create a pull request: `gh pr create --base main --head <branch-name> --title <title> --body-file <file>`. Push the temporary branch with `git push -u origin <branch-name>` first.
-  - Merge a pull request: `gh pr merge <number> --squash`.
+  - Merge a pull request: always create a merge commit with `gh pr merge <number> --merge`.
   - Close an issue: `gh issue close <number>`.
 - Chat rename: use `mcp__codex_tui__set_thread_title` to name the chat after the issue or batch and its subject. If the tool is unavailable in the current agent, report that limitation and continue.
 

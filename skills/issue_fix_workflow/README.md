@@ -38,7 +38,7 @@ The following complete values example assumes an illustrative GitHub project `ex
   - Comment on an issue: `gh issue comment <number> --body-file <file>`.
   - Create an issue: `gh issue create --title <title> --body-file <file>`.
   - Create a pull request: push with `git push -u origin <branch-name>`, then `gh pr create --base main --head <branch-name> --title <title> --body-file <file>`.
-  - Merge a pull request: `gh pr merge <number> --squash`.
+  - Merge a pull request: always create a merge commit with `gh pr merge <number> --merge`.
   - Close an issue: `gh issue close <number>`.
 - Chat rename: not available.
 ```
