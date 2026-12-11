@@ -33,6 +33,7 @@ Start with [How the skills work together](docs/using_skills/skills_together.md) 
 | [symbio_spec_to_docs](skills/symbio_spec_to_docs/README.md) | Generate audience-specific documentation from approved Symbiospec and implementation evidence. |
 | [keep-a-changelog-workflow](skills/keep-a-changelog-workflow/README.md) | Write and maintain release notes from pull request evidence and version tags. |
 | [jerome-typescript-javascript-style](skills/jerome-typescript-javascript-style/README.md) | Apply Jérôme Étienne’s personal TypeScript and JavaScript preferences. |
+| [Node.js and TypeScript Project Conventions](skills/jerome_typescript_project_conventions/README.md) | Organize Node.js and TypeScript projects with pnpm workspaces and keep package script descriptions beside their commands. |
 | [jerome-rust-style](skills/jerome-rust-style/README.md) | Apply the approved rules of Jérôme Étienne’s Rust coding style; undecided adaptations remain open. |
 | [docs_folder_agents_rules_system](skills/docs_folder_agents_rules_system/README.md) | **Obsolete:** retained for existing projects; Symbiospec supersedes this skill. |
 
