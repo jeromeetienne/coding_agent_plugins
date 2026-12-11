@@ -12,6 +12,7 @@ Use this skill for project conventions. Follow the receiving repository’s appr
 - Organize the project code in one monorepo using pnpm workspaces. Define the workspace packages in `pnpm-workspace.yaml` at the repository root.
 - Put project documentation in `docs/` at the repository root.
 - Put each package’s source files in `src/` and its tests in `tests/`, both relative to the package root.
+- Use `.ts` for every TypeScript file, including tests, project scripts, and files that use ECMAScript modules.
 - Use the Node.js built-in test runner (`node:test`) or Vitest, depending on the project. Follow the project’s existing choice when it has one.
 
 ### TypeScript entry points
@@ -28,7 +29,9 @@ Use this skill for project conventions. Follow the receiving repository’s appr
 
 ## Document package scripts
 
-In the `scripts` section of each adopting `package.json`, put exactly one `?<script-name>` entry immediately above each executable script. Give the entry an `echo` command with a short, quoted description, following the [npm-scripts-info convention](https://github.com/srph/npm-scripts-info#usings-scripts-prefixed-with-). Quote the description for both JSON and the shell so the command prints literal text.
+Every executable script in an adopting `package.json` **must** have exactly one `?<script-name>` description. The description **must** appear immediately above its script in the `scripts` section, with no intervening entry. Give the description an `echo` command with a short, quoted description, following the [npm-scripts-info convention](https://github.com/srph/npm-scripts-info#usings-scripts-prefixed-with-). Quote the description for both JSON and the shell so the command prints literal text.
+
+Every adopting manifest with scripts must provide `scripts-help` and its adjacent `?scripts-help` description. Add both when adopting the convention or adding the package’s first script. Keep an existing `scripts-help` command if it lists the package’s script descriptions. Otherwise, make `scripts-help` run `npx npm-scripts-info`.
 
 ```json
 {
@@ -36,7 +39,7 @@ In the `scripts` section of each adopting `package.json`, put exactly one `?<scr
     "?build": "echo \"Compile TypeScript into dist/.\"",
     "build": "tsc -p tsconfig.build.json",
     "?scripts-help": "echo \"List this package’s scripts and their descriptions.\"",
-    "scripts-help": "npm-scripts-info"
+    "scripts-help": "npx npm-scripts-info"
   }
 }
 ```
@@ -48,7 +51,7 @@ Describe the result so someone can decide whether to run the command. Mention a 
 - Update the description when an edit changes the command’s result, prerequisites, side effects, or affected area.
 - Remove the description with the script.
 
-Check that each executable entry has one adjacent description and that each description has a matching executable entry. Include `?scripts-help` if `scripts-help` exists.
+Check that every executable entry is immediately preceded by its matching description, including `scripts-help`, and that every description is immediately followed by its matching executable entry.
 
 During adoption, preserve existing executable commands. If the manifest has a top-level `scripts-info` field, migrate its descriptions into the corresponding companion entries and remove the field so `npm-scripts-info` reads the companion entries. Apply the practice to manifests owned by the adopting repository, including its workspace packages when applicable. Upstream submodules make their own adoption decisions.
 
@@ -57,7 +60,7 @@ During adoption, preserve existing executable commands. If the manifest has a to
 From the directory containing the package’s `package.json`, list descriptions with:
 
 ```bash
-pnpm dlx npm-scripts-info
+pnpm run scripts-help
 ```
 
 To print only the description for `build`, quote the name so the shell treats the question mark literally:
@@ -66,10 +69,10 @@ To print only the description for `build`, quote the name so the shell treats th
 pnpm run '?build'
 ```
 
-If the project already provides `scripts-help`, use the project’s help command too:
+To run the listing tool directly, use:
 
 ```bash
-pnpm run scripts-help
+npx npm-scripts-info
 ```
 
 ## Adopt the skill in a repository
@@ -79,6 +82,8 @@ From the receiving repository, install the skill:
 ```bash
 npx skills add jeromeetienne/coding_agent_plugins --skill jerome_typescript_project_conventions
 ```
+
+Installing the skill copies its instructions. When adopting the package script convention, update each repository-owned `package.json` that has scripts. Add the companion descriptions and the required `scripts-help` pair, then run `pnpm run scripts-help` from each affected package to verify that the descriptions are listed.
 
 If needed, set up [The Rules of the Repo](https://github.com/jeromeetienne/coding_agent_plugins/blob/main/skills/rules_of_the_repo/SKILL.md). Follow the rules list linked from the receiving repository’s `AGENTS.md`. Add the row below, adjusting the skill link relative to the rules list. The example uses `.agents/rules_of_the_repo/rules_list.md` and an installation in `.agents/skills/`. This skill needs no configuration file.
 
