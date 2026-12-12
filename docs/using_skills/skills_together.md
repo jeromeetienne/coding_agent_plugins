@@ -1,7 +1,7 @@
 # How the skills work together
 
 - Created: 9 November 2026
-- Last updated: 16 November 2026
+- Last updated: 12 December 2026
 - Status: Maintained guide for people
 - Related framing: [Documentation conventions](../contributing/maintaining_skills.md)
 - Related rules: [Docs folder system](../../skills/docs_folder_system/SKILL.md)
@@ -72,9 +72,9 @@ Suppose an approved product change needs a command change, a settings change, an
 
 Issue Batch Workflow investigates the group before requesting the developer's attention. The coding agent groups changes by shared files or review area, orders dependencies, records the plan, and asks all initial questions together. The developer's answers establish the batch decisions.
 
-After that initial decision stage, independent groups run in parallel with helper agents and separate temporary worktrees. Dependent groups start after their prerequisites merge. The coding agent checks each group and merges passing groups without another routine developer review. A failing group is corrected or retained with its worktree and reported; a failure is not treated as completion. The parent closes only when all sub-issues are closed.
+After the initial decisions, independent groups run in parallel with helper agents and separate temporary worktrees. The coding agent checks each group and presents the uncommitted changes for developer review. Several ready groups can be reviewed together. After review, the developer explicitly approves the groups that may be committed and merged.
 
-This differs from Issue Fix Workflow's per-issue human review. Choose the workflow deliberately: a parent issue does not remove approval boundaries for unresolved product decisions.
+Dependent groups start after the groups they depend on merge. If the coding agent cannot fix a failing check, the group stops and the coding agent keeps its worktree for inspection. The parent issue closes when all sub-issues are closed. See the [Issue Batch Workflow example](../../skills/issue_batch_workflow/README.md#concrete-example) for how review works across groups.
 
 ## Example: documentation from approved product information
 
@@ -102,7 +102,7 @@ Required inputs below come from current instructions. Optional relationships are
 | `symbio_spec_to_docs` | Installed symbio_spec, project Symbiospec data, approved sources, implementation evidence and explicitly supplied complete configuration per set. | rules_of_the_repo is optional; direct request or AGENTS.md can supply configuration. |
 | `keep-a-changelog-workflow` | Git history, version tags and pull request evidence; established release dates or authorized date convention; write access for edits. | No companion skill or language/build system required; gh can provide GitHub pull request access. |
 | `issue_fix_workflow` | Complete Issue Fix Workflow values in receiving AGENTS.md; Git worktrees and configured issue-tracker/check capabilities. | issue_creation applies to issue comments; relevant project rules/specifications apply. Developer acceptance precedes completion. |
-| `issue_batch_workflow` | issue_fix_workflow and issue_creation; same configured values; parent/sub-issues, helper agents and worktrees. | Project specifications such as symbio_spec when applicable. Recorded initial decisions govern subsequent batch completion. |
+| `issue_batch_workflow` | issue_fix_workflow and issue_creation, shared configuration, parent and sub-issues, helper agents, and worktrees. | Project specifications such as symbio_spec apply when adopted. Developer review and explicit approval precede completion for each group. |
 | `issue_creation` | Installed, authenticated gh or glab and target-project access; attachment files when used. | No configuration file or companion skill required; called by issue workflows and other authorized issue-writing tasks. |
 | `pull_request_creation` | Complete intended change, repository instructions and templates, relevant issues, and actual validation evidence; authenticated repository tool and access for remote publication. | No configuration file or companion skill required. Complements issue_creation; issue_fix_workflow and issue_batch_workflow can use the writing guidance at their permitted publication stage. Existing review and publication requirements remain in force. |
 | `git_cleanup_review` | Readable Git history, branches/worktrees, repository instructions and identified destination; report missing evidence. | Remote access supports live checks. No configuration file or companion skill; removal needs a separate request. |
