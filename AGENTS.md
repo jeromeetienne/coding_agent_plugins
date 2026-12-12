@@ -24,6 +24,7 @@ The skill reads the repository-specific values below.
 - Worktree creation command: from the main checkout, run `git fetch origin main`, then `git worktree add -b <branch-name> .agents/worktrees/<branch-name> origin/main`. Replace `<branch-name>` with the temporary branch name for the issue or group.
 - Worktree folder: `.agents/worktrees/<branch-name>` in the main checkout of this repository.
 - Launch command: there is no application to launch. Review changed Markdown and verify relative links from the temporary worktree.
+- Required verification commands: run `git diff --check <starting-revision>` from the worktree being verified. Before review, use the revision the worktree was created from. Before merging, use the target branch revision used to prepare the combined changes. After merging, use the first parent of the merge commit.
 - Issue tracker commands: use the commands below with `--repo jeromeetienne/coding_agent_plugin`. Write multiline descriptions and comments to temporary files and pass them with `--body-file`.
   - Read an issue: `gh issue view <number> --json title,body,comments,state,url`.
   - Comment on an issue: `gh issue comment <number> --body-file <file>`.
@@ -31,6 +32,7 @@ The skill reads the repository-specific values below.
   - Create a pull request: `gh pr create --base main --head <branch-name> --title <title> --body-file <file>`. Push the temporary branch with `git push -u origin <branch-name>` first.
   - Merge a pull request: always create a merge commit with `gh pr merge <number> --merge`.
   - Close an issue: `gh issue close <number>`.
+  - Reopen an issue: `gh issue reopen <number>`.
 - Chat rename: use `mcp__codex_tui__set_thread_title` to name the chat after the issue or batch and its subject. If the tool is unavailable in the current agent, report that limitation and continue.
 
 ## Issue Batch Workflow

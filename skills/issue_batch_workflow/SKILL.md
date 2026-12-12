@@ -11,7 +11,7 @@ Use the [issue_fix_workflow](../issue_fix_workflow/SKILL.md) for one issue. Use 
 
 ## 1. The values of the repository
 
-Read the section "Issue Fix Workflow values" of the file `AGENTS.md` before step 2.1. The Issue Batch Workflow uses the same values as the Issue Fix Workflow: the target branch, the worktree creation command, the worktree folder, the launch command, the issue tracker commands, and the chat rename. When the section or one value is missing, do what the section "When the values are missing" of the [issue_fix_workflow](../issue_fix_workflow/SKILL.md) says, and stop.
+Read the same [Issue Fix Workflow values](../issue_fix_workflow/SKILL.md#the-values-of-the-repository), including the required verification commands, before step 2.1. Follow [When the values are missing](../issue_fix_workflow/SKILL.md#when-the-values-are-missing) for missing setup values or verification commands. The main session applies [Required verification](../issue_fix_workflow/SKILL.md#required-verification) to every group.
 
 During setup, reuse the suggested worktree folder and creation command in the [Issue Fix Workflow](../issue_fix_workflow/SKILL.md#suggested-worktree-location-during-setup). Keep one configuration in "Issue Fix Workflow values"; do not create separate batch values. An explicit repository choice overrides the suggestion.
 
@@ -54,14 +54,13 @@ Each helper agent starts empty. A brief file stops each helper agent from readin
 - The sub-issues of the group, with their links and the decisions of the developer.
 - The worktree folder of the group, and the files and folders that the group may change.
 - The rules that matter for the group, copied short from `AGENTS.md`, the nearest `CONTEXT.md` files, the agent rules, and the approved specifications that the group touches. Name the full file of each rule, so that the helper agent reads it only when the short rule is not enough.
-- The test commands of the changed files, and the full test command of each package that the group changes.
-- The tests that already fail on the target branch, with their names, so that the helper agent does not investigate them.
+- The test commands for the changed files. The main session runs the required verification commands for the whole repository.
 - What the helper agent must not do: no commit, no pull request, no merge, no question to the developer.
 
 ### 2.5. Implement each group
 
 1. For each group, create one temporary worktree with the value "Worktree creation command". Name the temporary branch after the group and the parent issue number, for example `settings-page-194`. Copy into the worktree the local files that the main checkout needs to run and that Git does not track, for example the file `.env`.
-2. Start one helper agent for each group, with its brief file. Start the independent groups at the same time. Start a group only after the groups that it depends on are merged, and create its worktree from the target branch after that merge.
+2. Start one helper agent for each group, with its brief file. Start the independent groups at the same time. Start a group only after each group it depends on is merged and passes verification on the target branch. Create its worktree from the target branch after that verification passes.
 3. During the work, the helper agent runs only the tests of the changed files. The helper agent does not run a full test suite.
 4. The helper agent updates the documents, the tests, the `CONTEXT.md` files, and the specifications of its change, as for any change.
 
@@ -69,9 +68,9 @@ Each helper agent starts empty. A brief file stops each helper agent from readin
 
 When the helper agent of a group is done, the main session checks the group.
 
-1. Run one full test run for each package that the group changes. A test that fails and that is not in the list of the tests that already fail is a new problem: send it back to the helper agent, or fix it.
+1. Follow [Before requesting review](../issue_fix_workflow/SKILL.md#before-requesting-review). Run every required command and follow the shared failure instructions for any failed or incomplete check.
 2. Launch the application in the worktree with the value "Launch command", and check each change of the group yourself, for example by opening the changed pages in a browser.
-3. When the checks pass, leave the changes uncommitted in the group's worktree and start developer review. When a check fails and you cannot fix it, stop the group, keep its worktree, and report the group in the final message.
+3. When the checks pass, leave the changes uncommitted in the group's worktree and start developer review. When a check fails and you cannot fix it, stop the group, keep its worktree, and report the failure immediately and in the final message.
 
 ### 2.7. Review and approve groups
 
@@ -83,18 +82,19 @@ When the helper agent of a group is done, the main session checks the group.
 
 ### 2.8. Complete approved groups
 
-For each explicitly approved group:
+Complete explicitly approved groups one at a time. Independent groups can still be implemented and reviewed in parallel.
 
-1. Commit the reviewed changes with a message that names each sub-issue with `fixes #<number>`. Create the pull request with the command "create a pull request".
-2. Merge the pull request into the value "Target branch" with the command "merge a pull request". Groups that depend on this group may start after the merge.
-3. Delete the temporary branch, locally and on the remote repository, and remove the temporary worktree. Never delete the target branch.
-4. Close the sub-issues of the group, with the command "close an issue".
+1. Commit the reviewed changes with a message that names each sub-issue with `fixes #<number>`. Create the pull request with the command "create a pull request". If completion resumes after another round of review, commit the reviewed revisions and update the existing pull request.
+2. Follow [Before merging](../issue_fix_workflow/SKILL.md#before-merging) to verify and merge into the value "Target branch".
+3. Follow [After merging](../issue_fix_workflow/SKILL.md#after-merging). Wait for verification to pass before merging another group, starting a dependent group, cleaning up, or closing the group's sub-issues. Follow the shared recovery instructions if verification fails.
+4. Delete the temporary branch locally and on the remote repository, and remove the group's temporary worktrees. Never delete the target branch.
+5. Close the group's sub-issues that are still open with the command "close an issue".
 
 ### 2.9. Send one short final message
 
 When every group is merged or stopped:
 
-1. Close the parent issue when all its sub-issues are closed.
+1. Close the parent issue when all its sub-issues are closed and every merged group has passed verification on the target branch.
 2. Rename the chat, as the value "Chat rename" says.
 3. Send one short message to the developer:
    - What is merged, with the pull requests and the places to look at, for example the website addresses.
