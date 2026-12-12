@@ -24,7 +24,7 @@ See [shared installation options](../../README.md#install-the-skills). Installat
 
 Add the pointer and complete “Issue Fix Workflow values” section from [the instruction template](SKILL.md#the-template) to the receiving project's `AGENTS.md`. Missing setup values stop the workflow before reading the issue or creating a worktree. Missing verification commands block requests for review and merges. The coding agent reports missing values and offers to propose them for approval.
 
-This example uses a GitHub project, local tests and type checks, and a placeholder for the project’s merge method. Replace the example values with approved commands for the receiving project.
+This example uses a GitHub project with local tests and type checks. Replace the example values with approved commands for the receiving project.
 
 ```markdown
 ### Issue Fix Workflow values
@@ -39,7 +39,7 @@ This example uses a GitHub project, local tests and type checks, and a placehold
   - Comment on an issue: `gh issue comment <number> --body-file <file>`.
   - Create an issue: `gh issue create --title <title> --body-file <file>`.
   - Create a pull request: push with `git push -u origin <branch-name>`, then `gh pr create --base main --head <branch-name> --title <title> --body-file <file>`.
-  - Merge a pull request: <configured method that rejects the merge if either tested revision has changed>.
+  - Merge a pull request: `gh pr merge <number> --merge`.
   - Close an issue: `gh issue close <number>`.
   - Reopen an issue: `gh issue reopen <number>`.
 - Chat rename: not available.

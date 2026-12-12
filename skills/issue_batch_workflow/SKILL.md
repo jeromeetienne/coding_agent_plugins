@@ -85,7 +85,7 @@ When the helper agent of a group is done, the main session checks the group.
 Complete explicitly approved groups one at a time. Independent groups can still be implemented and reviewed in parallel.
 
 1. Commit the reviewed changes with a message that names each sub-issue with `fixes #<number>`. Create the pull request with the command "create a pull request". If completion resumes after another round of review, commit the reviewed revisions and update the existing pull request.
-2. Follow [Before merging](../issue_fix_workflow/SKILL.md#before-merging). Merge into the value "Target branch" only when those requirements are met.
+2. Follow [Before merging](../issue_fix_workflow/SKILL.md#before-merging) to verify and merge into the value "Target branch".
 3. Follow [After merging](../issue_fix_workflow/SKILL.md#after-merging). Wait for verification to pass before merging another group, starting a dependent group, cleaning up, or closing the group's sub-issues. Follow the shared recovery instructions if verification fails.
 4. Delete the temporary branch locally and on the remote repository, and remove the group's temporary worktrees. Never delete the target branch.
 5. Close the group's sub-issues that are still open with the command "close an issue".

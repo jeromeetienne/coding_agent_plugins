@@ -16,7 +16,7 @@ Read the section "Issue Fix Workflow values" of the file `AGENTS.md` before step
 - Worktree folder: the folder where the temporary worktree is.
 - Launch command: the command that launches the application in the temporary worktree.
 - Required verification commands: the full list of local commands that must pass, where to run them, and any preparation they need in each worktree. Both workflows use this list at every verification step.
-- Issue tracker commands: the commands that read an issue, comment on an issue, create an issue, create a pull request, merge a pull request, and close an issue. The merge method must enforce both tested revisions as described in [Required verification](#required-verification). Configure how to reopen an issue if the tracker can close it on merge.
+- Issue tracker commands: the commands that read an issue, comment on an issue, create an issue, create a pull request, merge a pull request, and close an issue. Configure how to reopen an issue if the tracker can close it on merge.
 - Chat rename: whether the chat can be renamed, and how.
 
 ### Suggested worktree location during setup
@@ -59,7 +59,7 @@ The skill names no detail of this repository: it reads the values of this reposi
 - Worktree folder: <the folder where the temporary worktree is>
 - Launch command: <the command that launches the application in the temporary worktree>
 - Required verification commands: <all required local commands, the directory to run them from, and worktree preparation>
-- Issue tracker commands: <the commands that read, comment on, create, close, and reopen an issue, create a pull request, and merge a pull request only if both tested revisions still match>
+- Issue tracker commands: <the commands that read, comment on, create, close, and reopen an issue, create a pull request, and merge a pull request>
 - Chat rename: <how to rename the chat, or "not available">
 ```
 
@@ -75,14 +75,14 @@ Run every required command against the changes in the implementation worktree. R
 
 1. Confirm that the pull request revision contains the approved changes. Fetch the latest remote target branch and record its revision and the approved pull request revision.
 2. In an isolated worktree, prepare the result of combining exactly those two revisions using the configured merge method. Set up that worktree as required by the receiving repository. Run every required command against the combined result.
-3. When all commands pass, use the configured merge method with both tested revisions. The merge method must reject the merge if either revision differs when the merge takes effect. If the method cannot enforce both checks, report the limitation and stop before merging. Checking both branch tips before merging leaves time for another update.
-4. If either revision changes, repeat verification on the new combination. If the approved changes are revised, including during conflict resolution, obtain fresh review and approval before attempting the merge again.
+3. After all commands pass, check immediately before merging that the remote pull request and target branch revisions still match the tested revisions. If either revision has changed, verify the new combination first. If the approved changes are revised, including during conflict resolution, obtain fresh review and approval.
+4. When both revisions match, merge with the receiving repository’s configured command. Another change can land after the final check. Run the required commands on the exact revision that lands, as described below.
 
 ### After merging
 
 1. In the same session, identify the exact revision the merge put on the target branch from the merge result or issue tracker. Fetch and check out that revision in an isolated worktree, then run every required command there. The current tip can already contain another merge.
 2. Continue completion only after all commands pass. If this verification fails or cannot finish, report the landed revision, failing or incomplete commands, and log locations immediately in the active conversation. Keep the worktree and logs. Keep affected issues open and reopen any affected issue that the issue tracker closed automatically.
-3. If verification fails after merging, pause unrelated merges. An approved corrective change can merge if the combined result passes verification before merging and the merge method enforces both tested revisions. Resume unrelated merges only after the required commands pass on the target branch.
+3. If verification fails after merging, pause unrelated merges. An approved corrective change can merge after it passes the same steps before merging. Resume unrelated merges only after the required commands pass on the target branch.
 
 ### Handling a failed check
 
@@ -136,7 +136,7 @@ The Issue Fix Completion starts when the developer approves the reviewed issue f
 
 1. Make the commit. Its message mentions the issue number and uses `fixes #<issue number>`. If completion resumes after another round of review, commit only the reviewed revisions that are still uncommitted.
 2. Create a pull request (on GitLab, a merge request) from the temporary branch, or update the existing pull request if completion resumes after another round of review. Its description lists each added request, as the section "The pull request" below says.
-3. Follow [Before merging](#before-merging), then merge the pull request into the value "Target branch" only when those requirements are met.
+3. Follow [Before merging](#before-merging) to verify and merge the pull request into the value "Target branch".
 4. Follow [After merging](#after-merging). Wait for verification to pass before cleanup or issue closure.
 5. Stop the processes you started for this issue fix. If the developer started a process for the issue fix, ask the developer to stop it and confirm that it has exited. Verify that every process started for the issue fix has exited before removing the temporary worktree. Leave processes for the main checkout and other worktrees running. If a process cannot be stopped or its exit cannot be verified, keep the temporary worktree and report which process still needs attention.
 6. Remove the temporary worktrees created for the issue fix. Delete the temporary branch locally and on the remote repository. Delete only the temporary branch, never the target branch.
