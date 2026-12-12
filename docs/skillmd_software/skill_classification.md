@@ -1,7 +1,7 @@
 # Proposed skill classification
 
 - Created: 16 November 2026
-- Last updated: 16 November 2026
+- Last updated: 12 December 2026
 - Status: Proposal for discussion
 - Related framing: [Agent instructions](../../AGENTS.md)
 - Related issue: [Issue 82](https://github.com/jeromeetienne/coding_agent_plugins/issues/82)
@@ -32,7 +32,7 @@ Jérôme Étienne also distinguished tools used for particular tasks from rules 
 | [Issue Creation](../../skills/issue_creation/README.md) | Writes issues, comments, and attachments on GitHub or GitLab. | Tasks requiring issue creation or issue comments. | Task tool; does not maintain a living project rule. |
 | [Pull Request Creation](../../skills/pull_request_creation/README.md) | Explains changes for review on GitHub or GitLab. | Preparing or revising a pull request. | Task tool; publication follows project workflow and authorization. |
 | [Issue Fix Workflow](../../skills/issue_fix_workflow/README.md) | Coordinates implementation and delivery of one issue. | A request to fix one issue. | Task workflow with human review and completion approval. |
-| [Issue Batch Workflow](../../skills/issue_batch_workflow/README.md) | Coordinates related issues and parallel implementation. | A parent issue with related sub-issues or a batch request. | Task workflow with initial questions, followed by checks and merges without individual developer review. |
+| [Issue Batch Workflow](../../skills/issue_batch_workflow/README.md) | Coordinates related issues and parallel implementation. | A parent issue with related sub-issues or a batch request. | Task workflow with developer review and explicit approval before committing and merging each group. |
 | [Git Cleanup Review](../../skills/git_cleanup_review/README.md) | Examines worktrees and branches and recommends cleanup. | A cleanup review request. | Occasional assessment tool; removal requires a separate request. |
 | [Keep a Changelog Workflow](../../skills/keep-a-changelog-workflow/README.md) | Creates, updates, or validates changelog entries. | A requested changelog or release-documentation task. | Occasional tool; invocation does not authorize publishing a release. |
 | [Symbiospec to documentation](../../skills/symbio_spec_to_docs/README.md) | Generates and maintains audience documentation. | A generation request or configured updates after relevant source changes. | Tool with ongoing maintenance; uses approved product information, with project-defined configuration authority. |
