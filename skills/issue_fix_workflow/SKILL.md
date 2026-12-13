@@ -11,14 +11,13 @@ This file gives the steps of the Issue Fix Workflow. The Issue Fix Workflow is t
 
 Read the section "Issue Fix Workflow values" of the file `AGENTS.md` before step 1 of the Issue Fix Setup. The section gives these values:
 
-- Target branch: the branch that receives the merge of the pull request (on GitLab, the merge request).
+- Target branch: the repository’s main development branch, where issue fixes merge. Use the repository’s configured branch name, such as `main` or `dev`.
 - Worktree creation command: the command that creates a temporary worktree.
 - Worktree folder: the folder where the temporary worktree is.
 - Launch command: the command that launches the application in the temporary worktree.
 - Required verification commands: the focused checks that must pass, where to run them, and the preparation they need in each worktree. Include how to select and run the focused tests. Both workflows use this list at every verification step.
 - Full test command: the complete suite command, its working directory relative to the tested checkout, and its preparation. Write “none” explicitly if the repository has no full suite.
-- Full test interval in hours: a finite, nonnegative number. Omission means zero. A positive interval requires a shared overdue-run command, timer invocation, and failure reporting.
-- Default branch and remote for full tests: specify them if they differ from the target branch or its remote. At zero, if the target differs, specify how the default-branch integration procedure invokes the full test on the revision that lands there.
+- Full test interval in hours: a finite, nonnegative number. Omission means zero. Both workflows check this interval after merging into the target branch.
 - Issue tracker commands: the commands that read an issue, comment on an issue, create an issue, create a pull request, merge a pull request, and close an issue. Configure how to reopen an issue if the tracker can close it on merge.
 - Chat rename: whether the chat can be renamed, and how.
 
@@ -51,21 +50,20 @@ The skill names no detail of this repository: it reads the values of this reposi
 
 ### Issue Fix Workflow values
 
-- Target branch: <the branch that receives the merge of the pull request>
+- Target branch: <the name of the main development branch that receives the merge>
 - Worktree creation command: <the command that creates a temporary worktree>
 - Worktree folder: <the folder where the temporary worktree is>
 - Launch command: <the command that launches the application in the temporary worktree>
 - Required verification commands: <focused checks, working directory, and worktree preparation>
 - Full test command: <complete suite command, working directory, and preparation, or “none”>
-- Full test interval in hours: <zero by default. For a positive interval, provide the overdue-run command, timer invocation, and failure reporting>
-- Default branch and remote for full tests: <when different from the target branch or its remote. At zero, also give the default-branch integration procedure when the target differs>
+- Full test interval in hours: <zero by default. With a positive interval, check the last completion time after merging>
 - Issue tracker commands: <the commands that read, comment on, create, close, and reopen an issue, create a pull request, and merge a pull request>
 - Chat rename: <how to rename the chat, or "not available">
 ```
 
 ## Required verification
 
-Use these steps for one issue or for each group in an Issue Batch Workflow. Run the focused checks locally in the appropriate worktree. Follow the [full suite schedule](#full-suite-schedule) for the full test command. Use a setup that needs no paid issue tracker checks or separate monitoring service. Keep the command results and log locations available through completion.
+Use these steps for one issue or for each group in an Issue Batch Workflow. Run the focused checks locally in the appropriate worktree. Follow the [full suite after merging](#full-suite-after-merging) for the full test command. Use a setup that needs no paid issue tracker checks or separate monitoring service. Keep the command results and log locations available through completion.
 
 ### Before requesting review
 
@@ -80,7 +78,7 @@ Run the configured focused checks, the tests added or changed by the fix, and th
 
 ### After merging
 
-1. In the same session, identify the exact revision the merge put on the target branch from the merge result or issue tracker. Fetch and check out that revision in an isolated worktree, then run the same focused checks there. The current tip can already contain another merge. Run the full suite when the [zero-interval schedule](#zero-interval) calls for it.
+1. In the same session, identify the exact revision the merge put on the target branch from the merge result or issue tracker. Fetch and check out that revision in an isolated worktree, then run the same focused checks there. The current tip can already contain another merge. Apply [Full suite after merging](#full-suite-after-merging) before completing the fix or batch group.
 2. Continue completion only after all commands pass. If this verification fails or cannot finish, report the landed revision, failing or incomplete commands, and log locations immediately in the active conversation. Keep the worktree and logs. Keep affected issues open and reopen any affected issue that the issue tracker closed automatically.
 3. If verification fails after merging, pause unrelated merges. An approved corrective change can merge after it passes the same steps before merging. Resume unrelated merges only after the required commands pass on the target branch.
 
@@ -88,37 +86,22 @@ Run the configured focused checks, the tests added or changed by the fix, and th
 
 At each verification step, a failed or incomplete required command blocks that step. Report the failing or incomplete commands and log locations immediately in the active conversation. A failure reproduced on the target branch helps diagnose the problem and still blocks progress. Fix the behavior or the verification environment, or obtain review for a correction to an incorrect test expectation, then rerun the required commands. After a merge, also follow the recovery instructions above.
 
-## Full suite schedule
+## Full suite after merging
 
-Both workflows and the timer read the full test settings from the main checkout. If the full test command is explicitly “none”, skip this schedule.
+Both workflows read the full test command and interval from the same “Issue Fix Workflow values” section. A merge into the configured target branch starts the check. If the full test command is “none”, skip the full suite.
 
-### Zero interval
+- **Positive interval.** After a single fix or each batch group lands, read the last completed run. Run the full suite if there is no valid record or its completion time is at least the configured interval ago. Otherwise, report when the previous run completed and skip the full suite. A completed failure counts when deciding when the next run is due.
+- **Zero interval.** Run the full suite once for a single fix. For a batch, wait until all groups have merged or stopped, then test the exact revision from the last group that landed. A batch that lands no groups runs no full suite.
 
-- Issue Fix Workflow: after the fix lands on the default branch, run the full suite on the exact revision reported by the merge.
-- Issue Batch Workflow: after all groups have merged or stopped, run the full suite once, on the exact default-branch revision from the last group that landed. If no group lands, there is no full run. Earlier groups use the landed focused checks.
-- For a merge to a branch or remote other than the configured remote default branch, run the focused checks on the target branch. The repository's default-branch integration procedure runs the full suite when the fix or completed batch reaches the default branch. Pass the exact revision created by that integration to the full run, even if the default branch has advanced by the time the run starts.
-- Wait for the full run before completing the fix or finalizing the batch when the run is due in this workflow. On failure or interruption, apply the [landed recovery steps](#after-merging). Retry an interrupted run on the same revision. If a completed failure came from the verification environment, report the failure and rerun after correcting the environment. If recovery requires a corrective change, verify the exact default-branch revision containing that change before resuming unrelated merges.
+When due, run the full suite in the same issue conversation on the exact revision reported by the merge. Use an isolated checkout of that revision, the configured working directory, and any required preparation. Wait for the result and report it with the log path before completing the fix or group. Apply the [landed recovery steps](#after-merging) if the run fails or is interrupted. Retry an interrupted run on the same revision. After correcting the test environment, retry on the same revision. If a corrective change is needed, run the full suite on the exact revision where the correction lands before resuming unrelated merges.
 
-### Positive interval
+### Full test record
 
-At setup, either workflow requests the same overdue-run command that the local timer invokes. Use the same main checkout and account for all callers. Configure the timer to check at least as often as the interval, including on days without issue work. Use a scheduler or process manager that keeps the worker running after the issue session ends and delivers results. The workflow continues with focused checks and manual review.
+Use `.agents/issue_workflow_last_full_test.yaml` in the main checkout. Use the same local lock at `.agents/issue_workflow_full_test.lock` from the time you read the record until you finish saving the result. If another issue thread holds the lock, wait and then check the record again. Keep the record, lock, and logs out of Git.
 
-A scheduled coding agent task can use this instruction:
+Save a separate log for each attempt outside the isolated checkout. Record a completed pass or failure. If the run cannot start or is interrupted, report the attempt and keep the previous record. Report an unreadable record as a verification problem.
 
-> From the main checkout, read “Issue Fix Workflow values” in AGENTS.md. If a full suite and a positive interval are configured, invoke the configured overdue-run command. Report any failed or incomplete attempt with the tested revision, when known, and its log path.
-
-The overdue-run command takes the shared lock without waiting. Skip the request if the lock is held. With the lock held, read the completion record. Start when no valid completion is recorded or the elapsed time since completion is at least the interval. A recent pass or failure defers the next run. Report malformed records and treat them as having no valid completion. An unreadable record is a setup failure.
-
-Fetch the remote default branch and pin the commit fetched for this run. Use a run-specific local reference, or another method that ties the commit to this fetch even when another Git fetch runs concurrently. Pass the pinned commit to the shared run procedure below. Report a failure or incomplete attempt to the issue session when available, or through the configured result reporting.
-
-### Run and record the full suite
-
-1. Keep the record, lock, temporary files, and logs out of Git. Use existing ignore rules or a local Git exclude, and verify the paths are ignored before creating the files. Use one exclusive operating-system lock on `.agents/issue_workflow_full_test.lock` in the main checkout for all callers. Zero-interval runs wait for the lock. Keep the lock held from before reading the record through test execution and record publication. Leave the lock file in place. Ensure the test process retains the lock if the worker exits while the test process is still running.
-2. With the lock held, a zero-interval run can reuse a saved result and log for the exact revision. Retain the result and log with the fix or batch progress so resuming the workflow can still reuse the result after a later run replaces the shared record. An explicit recovery retry after correcting the verification environment runs the command again.
-3. Save standard output and errors in a unique log for each attempt, outside the test checkout. Prepare a uniquely named, isolated checkout of the selected commit and verify its revision before running the full test command from the configured directory. A normal test failure counts as a completed run. Setup failure, cancellation, or termination by signal is an incomplete attempt. Report incomplete attempts with their log and preserve the previous record.
-4. Save the last completed run as `.agents/issue_workflow_last_full_test.yaml` in the main checkout. Write a temporary file beside the record and replace the record in a single rename. Report a record write failure as incomplete and preserve the previous record. Remove the isolated checkout after its processes exit and retain the log. Keep the checkout when the landed recovery steps call for it.
-
-Write the time in Coordinated Universal Time (UTC) when the test command completes, the exact commit, the result as `pass` or `fail`, and the absolute log path. Include the explanatory comments and both source links on every update.
+Record the completion time in Coordinated Universal Time (UTC), the exact revision, whether the run passed or failed, and the absolute log path. Write the new record beside the old one and replace it in a single rename. Report a write failure as incomplete verification. Include the comments and source links below every time. Keep a copy of the result with the fix or batch progress so resuming the same landed verification can reuse it.
 
 ```yaml
 # Last completed full test run for the shared issue workflows.
@@ -142,12 +125,11 @@ The Issue Fix Setup starts when the developer asks you to fix an issue, for exam
 1. Read the issue and its comments, with the command "read an issue" of the value "Issue tracker commands".
 2. Rename the chat according to its content, as the value "Chat rename" says. When the value says that the rename is not available, skip this step and say so in one line. Never tell the developer that the rename is not possible before you tried the way that the value gives.
 3. Create a temporary worktree for the fix, with the value "Worktree creation command". Always create it. Never make the change in the main checkout, and never create only a temporary branch without a worktree. Never create the worktree with another command. Name the temporary branch after the fix and the issue number, for example `remove-unused-folder-35`.
-4. When a full suite and a positive interval are configured, request the [background full test check](#positive-interval).
-5. Implement and review the fix in the temporary worktree, the value "Worktree folder". Use separate isolated worktrees for the checks before and after merging, as described in [Required verification](#required-verification). Keep all implementation and verification outside the main checkout.
+4. Implement and review the fix in the temporary worktree, the value "Worktree folder". Use separate isolated worktrees for the checks before and after merging, as described in [Required verification](#required-verification). Keep all implementation and verification outside the main checkout.
 
 ### Processes started for the issue fix
 
-Whoever starts a process for an issue fix is responsible for stopping it. When you start a process, record how to identify it, how to stop it, and how to verify that it has exited. Use the repository's shutdown instructions when they are available. The process manager owns the shared positive-interval run and its isolated checkout. Leave that run under the process manager when an issue session ends. Keep enough information to distinguish these processes from processes in the main checkout and other worktrees.
+Whoever starts a process for an issue fix is responsible for stopping it. When you start a process, record how to identify it, how to stop it, and how to verify that it has exited. Use the repository's shutdown instructions when they are available. Keep enough information to distinguish these processes from processes in the main checkout and other worktrees.
 
 ### Issue Fix Implementation
 
