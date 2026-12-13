@@ -25,6 +25,7 @@ The skill reads the repository-specific values below.
 - Worktree folder: `.agents/worktrees/<branch-name>` in the main checkout of this repository.
 - Launch command: there is no application to launch. Review changed Markdown and verify relative links from the temporary worktree.
 - Required verification commands: run `git diff --check <starting-revision>` from the worktree being verified. Before review, use the revision the worktree was created from. Before merging, use the target branch revision used to prepare the combined changes. After merging, use the first parent of the merge commit.
+- Full test command: none.
 - Issue tracker commands: use the commands below with `--repo jeromeetienne/coding_agent_plugin`. Write multiline descriptions and comments to temporary files and pass them with `--body-file`.
   - Read an issue: `gh issue view <number> --json title,body,comments,state,url`.
   - Comment on an issue: `gh issue comment <number> --body-file <file>`.
