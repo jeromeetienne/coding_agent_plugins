@@ -22,9 +22,9 @@ See [shared installation options](../../README.md#install-the-skills). Installat
 
 ## Configuration
 
-Use the shared [Issue Fix Workflow values](../issue_fix_workflow/SKILL.md#the-template) in the receiving project, including its required verification commands. Add the [Issue Batch Workflow pointer](SKILL.md#11-the-pointer) after that section. Keep project-specific commands outside the reusable skill.
+Use the shared [Issue Fix Workflow values](../issue_fix_workflow/SKILL.md#the-template) in the receiving project, including its focused checks and full suite configuration. Add the [Issue Batch Workflow pointer](SKILL.md#11-the-pointer) after that section. Keep project-specific commands outside the reusable skill.
 
-Missing setup values stop the workflow. Missing verification commands block requests for review and merges. Repository specifications, such as Symbiospec when adopted, also govern the work.
+Missing setup values stop the workflow. Missing required verification settings block requests for review and merges. Repository specifications, such as Symbiospec when adopted, also govern the work.
 
 ## Concrete example
 
@@ -44,9 +44,9 @@ If groups B and C are ready at the same time, the main session can present both 
 
 ## Results and checks
 
-Each helper agent returns changed files and focused check results. The main session runs the repository’s required verification commands for each group before review, before merging, and on the revision that landed. The main session also checks the application using the configured launch command when applicable. Cleanup and issue closure follow successful verification on the target branch.
+Each helper agent returns changed files and focused check results. The main session runs focused checks for each group before review, before merging, and on the revision that landed. With the default zero interval, the full suite runs once on the exact default-branch revision from the last group that landed. With a positive interval, both workflows and the local timer use the same overdue-run command and completion record. The main session also checks the application using the configured launch command when applicable. Cleanup and issue closure follow the required landed checks. See the [shared full suite schedule](../issue_fix_workflow/SKILL.md#full-suite-schedule).
 
-A representative final report says which groups merged, links their pull requests, names decisions taken during work, and lists failed or stopped groups. A group whose checks fail keeps its worktree if the failure cannot be resolved. If verification fails after merging, the main session keeps or reopens the affected sub-issues and pauses unrelated merges. The parent closes when the sub-issues are closed and every merged group has passed verification on the target branch.
+A representative final report says which groups merged, links their pull requests, names decisions taken during work, and lists failed or stopped groups. A group whose checks fail keeps its worktree if the failure cannot be resolved. If verification fails after merging, the main session keeps or reopens the affected sub-issues and pauses unrelated merges. The parent closes when the sub-issues are closed and all required landed checks have passed, including the final full run when the interval is zero.
 
 ## Approval boundaries
 
