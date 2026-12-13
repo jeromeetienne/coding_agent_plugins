@@ -22,7 +22,7 @@ See [shared installation options](../../README.md#install-the-skills). Installat
 
 ## Configuration
 
-Add the pointer and complete “Issue Fix Workflow values” section from [the instruction template](SKILL.md#the-template) to the receiving project's `AGENTS.md`. Missing setup values stop the workflow before reading the issue or creating a worktree. Missing verification commands block requests for review and merges. The coding agent reports missing values and offers to propose them for approval.
+Add the pointer and complete “Issue Fix Workflow values” section from [the instruction template](SKILL.md#the-template) to the receiving project's `AGENTS.md`. Missing setup values stop the workflow before reading the issue or creating a worktree. Missing focused checks or a missing full test command choice blocks requests for review and merges. The coding agent reports missing values and offers to propose them for approval.
 
 This example uses a GitHub project with local tests and type checks. Replace the example values with approved commands for the receiving project.
 
@@ -33,7 +33,9 @@ This example uses a GitHub project with local tests and type checks. Replace the
 - Worktree creation command: from the main checkout, run `git fetch origin main`, then `git worktree add -b <branch-name> .agents/worktrees/<branch-name> origin/main`.
 - Worktree folder: `.agents/worktrees/<branch-name>` in the main checkout.
 - Launch command: from the temporary worktree, run `pnpm dev`.
-- Required verification commands: in each initialized worktree, run `pnpm test` and `pnpm run typecheck` from the repository root.
+- Required verification commands: in each initialized worktree, run `pnpm run typecheck` from the repository root and use the test runner to check affected test files.
+- Full test command: in the initialized checkout of the revision to test, run `pnpm test` from the repository root.
+- Full test interval in hours: 0.
 - Issue tracker commands: use `--repo example/project` for each command below. Write multiline bodies to temporary files.
   - Read an issue: `gh issue view <number> --json title,body,comments,state,url`.
   - Comment on an issue: `gh issue comment <number> --body-file <file>`.
@@ -45,7 +47,7 @@ This example uses a GitHub project with local tests and type checks. Replace the
 - Chat rename: not available.
 ```
 
-Keep the values in the receiving project, outside the reusable skill folder. See [Required verification](SKILL.md#required-verification) for what both workflows require.
+Keep the values in the receiving project, outside the reusable skill folder. See [Required verification](SKILL.md#required-verification) for the checks both workflows require. See the [full suite schedule](SKILL.md#full-suite-schedule) for intervals, local timer setup, and the shared completion record.
 
 ## Concrete example
 
@@ -56,7 +58,7 @@ Illustrative issue 35 says that opening an empty project shows an error and requ
 1. **Issue Fix Setup:** read issue 35 and its comments, attempt the configured chat rename, and create `.agents/worktrees/open-empty-project-35` using the configured command.
 2. **Issue Fix Implementation:** correct the empty-project behaviour and update relevant documents and tests in that worktree. Leave the change uncommitted.
 3. **Issue Fix Review.** Once all required verification commands pass, send the numbered review procedure shown below and wait for the developer to review the result. Once the developer reports reviewing the result, explain the completion actions in a separate message and ask “Do you approve the reviewed issue fix for completion?” Requested corrections return to Issue Fix Implementation and restart Issue Fix Review.
-4. **Issue Fix Completion.** After approval, commit with `fixes #35` and create the pull request. Verify the approved changes combined with the latest remote target branch before merging. Verify the exact revision that landed before completion. Whoever started each process for the issue fix stops that process. The coding agent verifies that the processes have exited before removing the temporary worktree, then deletes the temporary branch and closes the issue. See [Issue Fix Completion](SKILL.md#issue-fix-completion) if a process is still running or its exit cannot be verified.
+4. **Issue Fix Completion.** After approval, commit with `fixes #35` and create the pull request. Verify the approved changes combined with the latest remote target branch before merging. Run the focused checks and the example’s zero-interval full suite on the exact revision that landed on the default branch before completion. Whoever started each process for the issue fix stops that process. The coding agent verifies that the processes have exited before removing the temporary worktree, then deletes the temporary branch and closes the issue. See [Issue Fix Completion](SKILL.md#issue-fix-completion) if a process is still running or its exit cannot be verified.
 
 ### First Issue Fix Review message
 
