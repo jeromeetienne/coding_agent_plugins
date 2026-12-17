@@ -12,9 +12,15 @@ State what the sources establish, what the maintainer already answered, and whic
 
 Ask one focused question at a time. Start with the problem that made the project worth creating, who the project serves today, or a real choice that reveals a project priority. When exploring a principle, ask which of two reasonable choices the maintainer would favour and why. Use a later question to learn when the principle would stop applying. Use earlier answers instead of repeating questions.
 
+When a maintainer's phrase could lead to different project decisions, ask one focused question about what they mean before proposing a rule or presenting a trade-off. In the FastBrowser trial, “a way I control” could have meant several things. Ask “What do you want to control when the agent uses a website?” before asking about approval for each website change. The maintainer meant that the tool should carry out the requested task and report the outcome.
+
 Once there are useful source notes or a first question, write or update a Markdown proposal under `docs/symbio_spec/proposals/`, such as `project-intent-interview.md`, and link the draft from `proposals/index.md` with its open question. Reuse an existing draft for the same interview. Follow the repository's document conventions. Keep the saved draft available to the maintainer and show the current wording on request.
 
 Give each candidate a stable heading. Keep the maintainer's account, conclusions supported by cited project sources, and the interviewer's proposed wording distinct. Carry corrections through every affected passage. A correction that changes previously confirmed wording goes back for confirmation before replacing the current Project Intent.
+
+Keep names and concrete examples when they explain who does what. In the FastBrowser trial, LinkedIn CLI, Twitter CLI, and WhatsApp CLI named the command-line tools the agent calls directly. A list of actions such as posting and reading messages loses that relationship.
+
+When the maintainer is uncertain about a factual claim that affects the wording, check the relevant implementation or run the relevant command before drafting the claim. Save a link to the evidence or record what was checked and what the check showed. In the FastBrowser trial, the tools could render structured results in several formats. Exporting a JSON Schema that described the result was a future direction, and how callers would access the schema was still open. Keep the observed behaviour, the wording the maintainer approves, and the remaining design choices visible in the saved record. If the check leaves the claim unresolved, keep the claim open.
 
 ## 3. Pause and resume
 
@@ -29,6 +35,8 @@ On resume, open the indexed draft or its supplied path. Read the current candida
 ## 4. Confirm and add one useful part
 
 Show the exact wording for the candidate being reviewed. Ask the maintainer to confirm that wording or specify a correction. Apply corrections and show the revised wording before treating the passage as confirmed. Confirm one passage while other questions can remain open. Record the exact confirmed text, the maintainer's response and its scope through the [existing decision procedure](format.md#42-decisions). Reuse existing approval evidence when it covers the exact wording and scope. Capture the displayed draft and response in the record if the source cannot be linked durably.
+
+To extend a confirmed passage, link to the existing decision, show the exact proposed addition, and ask the maintainer to confirm the added meaning. If the addition requires edits to the existing wording, show those edits and confirm the resulting passage before replacing the current text. In the FastBrowser trial, the interviewer could link to the confirmed principle that frequent individual tasks warrant dedicated commands and show an addition for confirmation: “Regular use of a website warrants maintaining a capability for the whole website.”
 
 Within the authorized scope, add the confirmed passage to `docs/symbio_spec/project_intent/` or revise the existing passage. Link to the approval evidence, maintain the Project Intent index, and add links from the Symbiospec root overview and root index when creating the folder. Follow [proposal resolution](proposal_resolution.md#1-update-a-proposal-after-a-decision) to preserve review evidence, carry unresolved wording and the next question forward, and retire the active draft when nothing remains open. Putting confirmed wording in the project specification does not authorize committing or publishing the repository.
 
