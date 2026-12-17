@@ -12,7 +12,7 @@ Symbiospec now gives maintainers a place to record why a project exists and whic
 ### Added
 
 - Add optional Project Intent in Symbiospec format `3.2.0` for founding motivation, current purpose, and guiding principles. Project Intent can guide open choices within approved requirements. Migration from `3.1.1` updates the format version and preserves existing content. Returning to `3.1.1` after adopting Project Intent requires a separately approved plan to preserve the content. [Pull request 161](https://github.com/jeromeetienne/coding_agent_plugins/pull/161)
-- Add the optional Project Intent Interview for projects already using Symbiospec. Save draft wording and the next unanswered question in an existing or new proposal, then record each confirmed passage through the existing decision process as the interview progresses. [Pull request 162](https://github.com/jeromeetienne/coding_agent_plugins/pull/162)
+- Add the optional Project Intent Interview for projects already using Symbiospec. Save draft wording and the next unanswered question in an existing or new proposal, then record each confirmed passage through the existing decision process as the interview progresses. The interview also explains how to clarify ambiguous answers before proposing rules, keep tool names and examples that show who does what, verify uncertain claims about current software behavior, and confirm the exact wording when extending an approved passage. [Pull request 162](https://github.com/jeromeetienne/coding_agent_plugins/pull/162), [pull request 164](https://github.com/jeromeetienne/coding_agent_plugins/pull/164)
 
 ## [0.6.0] - 2026-12-17
 
