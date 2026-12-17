@@ -5,18 +5,24 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
 ### Release notes
 
-Issue Fix Review now requires explicit approval before committing the reviewed changes, creating and merging the pull request, and closing the issue. Reusable skills must contain Markdown files only, with executable tools maintained in separate repositories. The repository also adds an installed copy of Pull Request Creation for preparing clear titles and descriptions from the complete change and actual validation.
+Symbiospec now supports human-approved user scenarios that trace one person’s goal from a starting condition to an observable outcome. Format `3.1.1` also helps teams keep the active proposal list focused on open decisions and preserve the record of settled decisions.
 
-Symbiospec format `3.0.0` separates original coverage examinations from maintained topic summaries, preserving evidence and unexamined scope. Issue and pull request writing now explicitly requires Markdown formatting for readability.
+The Issue Fix Workflow and Issue Batch Workflow now require explicit approval before completion and passing checks at each review and merge stage. New shared skills cover pull request descriptions, visual comparisons for pull requests, and Node.js and TypeScript project conventions.
 
-The repository no longer includes its GitHub Pages website configuration.
+Reusable skills must contain Markdown files only, with executable tools maintained in separate repositories. The repository no longer includes its GitHub Pages website configuration.
 
 ### Added
 
 - Add the reusable `pull_request_creation` skill, an adoption guide, and collection discovery links for preparing titles and descriptions from complete changes and actual validation. [Pull request 113](https://github.com/jeromeetienne/coding_agent_plugins/pull/113)
 - Add an installed copy of `pull_request_creation`, with guidance for describing the complete change, reporting validation accurately, and respecting the receiving repository's review and publication workflow. [Commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/6a30bdeb1061110c5016edb909f4597580614b77)
+- Add optional, human-approved Symbiospec user scenarios in format `3.1.0`. Start from existing Symbiospec, existing software, or scenarios supplied by a person. Each scenario follows one person pursuing one goal, and pending revisions preserve the approved journey. [Pull request 123](https://github.com/jeromeetienne/coding_agent_plugins/pull/123), [pull request 127](https://github.com/jeromeetienne/coding_agent_plugins/pull/127), [pull request 133](https://github.com/jeromeetienne/coding_agent_plugins/pull/133)
+- Share Pull Request Visual Diff as `pull_request_visual_diff`. The skill uses receiving-project instructions for visual comparisons and requires approval before publication. [Pull request 137](https://github.com/jeromeetienne/coding_agent_plugins/pull/137), [pull request 138](https://github.com/jeromeetienne/coding_agent_plugins/pull/138)
+- Add Node.js and TypeScript Project Conventions for pnpm workspaces, package layout, TypeScript file extensions, website testing choices, and descriptions beside every executable package script, including `scripts-help`. [Pull request 150](https://github.com/jeromeetienne/coding_agent_plugins/pull/150), [follow-up commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/f2ea5d1900990cf4a3bd8cc4eac53240471cacad)
+- Add a guide for publishing GitHub releases with the matching version tag and changelog notes. [Pull request 118](https://github.com/jeromeetienne/coding_agent_plugins/pull/118)
 
 ### Changed
 
@@ -24,10 +30,16 @@ The repository no longer includes its GitHub Pages website configuration.
 - Require readable Markdown in issue bodies, issue comments, and pull request descriptions, with formatting proportional to the content and consistent with repository templates and reference rules. [Pull request 116](https://github.com/jeromeetienne/coding_agent_plugins/pull/116)
 - Require explicit approval for Issue Fix Completion after explaining the commit, pull request, merge, and issue-closing actions; update the installed Issue Fix Workflow copy to match. [Pull request 112](https://github.com/jeromeetienne/coding_agent_plugins/pull/112), [commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/6a30bdeb1061110c5016edb909f4597580614b77)
 - Require Markdown files only throughout `skills/`, including subfolders; keep executable tools in separate repositories and link to those tools from the instructions. [Pull request 110](https://github.com/jeromeetienne/coding_agent_plugins/pull/110)
+- Publish Symbiospec format `3.1.1` and share one procedure for recording proposal outcomes, keeping open questions visible, and preserving decision evidence before removing settled drafts. Migration from `3.1.0` identifies candidates for authorized cleanup and changes only the version record. [Pull request 143](https://github.com/jeromeetienne/coding_agent_plugins/pull/143)
+- Make standalone Symbiospec installations self-contained for required workflow instructions. Clarify project initialization and give user scenarios, audits, and other Symbiospec workflows their own reader guides. [Pull request 126](https://github.com/jeromeetienne/coding_agent_plugins/pull/126), [pull request 132](https://github.com/jeromeetienne/coding_agent_plugins/pull/132), [pull request 141](https://github.com/jeromeetienne/coding_agent_plugins/pull/141)
+- Present Issue Fix Review as numbered, copyable steps and require a merge commit in the workflow configuration. Verify that processes started for an issue have stopped before removing the temporary worktree. [Pull request 145](https://github.com/jeromeetienne/coding_agent_plugins/pull/145), [pull request 147](https://github.com/jeromeetienne/coding_agent_plugins/pull/147), [pull request 152](https://github.com/jeromeetienne/coding_agent_plugins/pull/152)
+- Require explicit developer approval for each named batch group after review and before its first commit. [Pull request 153](https://github.com/jeromeetienne/coding_agent_plugins/pull/153)
+- Require passing local checks in both issue workflows before review, on the approved changes combined with the latest target branch, and on the exact revision that lands. After merging, check whether the configured full test suite is due and run it on the landed revision in the same conversation. [Pull request 155](https://github.com/jeromeetienne/coding_agent_plugins/pull/155), [pull request 157](https://github.com/jeromeetienne/coding_agent_plugins/pull/157), [pull request 158](https://github.com/jeromeetienne/coding_agent_plugins/pull/158)
 
 ### Removed
 
-- Remove the Jekyll and GitHub Pages configuration from the repository. [Commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/493f4ba6c2481719bc18444c7c25ccc7b310d344)
+- Remove the Jekyll and GitHub Pages configuration from the repository. [Pull request 109](https://github.com/jeromeetienne/coding_agent_plugins/pull/109), [commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/19a86fbf02b3d8c46d7d131de3f72f5d3bf1ee6f)
+- Move ownership of `faster_rust_worktrees` to [Faster Rust Work Trees](https://github.com/jeromeetienne/faster-rust-worktrees), which now maintains the skill and its executable tool. Remove the duplicate draft from this collection. [Pull request 130](https://github.com/jeromeetienne/coding_agent_plugins/pull/130)
 
 ## [0.5.0] - 2026-11-15
 
@@ -133,7 +145,8 @@ The initial collection brings four shared coding-agent workflows together for in
 - Add `git_cleanup_adviser` for evidence-based advice about branches and worktrees; the review removes nothing. [Commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/46b72f775340e0d92f64d0ebb8ebccd007da0d60)
 - Add `context_md_system` for maintaining concise folder purpose, entry points, and rules in `CONTEXT.md` files. [Commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/46b72f775340e0d92f64d0ebb8ebccd007da0d60)
 
-[Unreleased]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.5.0...HEAD
+[Unreleased]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.6.0...HEAD
+[0.6.0]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.2.0...0.3.0
