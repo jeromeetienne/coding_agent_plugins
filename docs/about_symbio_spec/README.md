@@ -1,13 +1,15 @@
 # About Symbiospec
 
 - Created: 28 October 2026
-- Last updated: 16 November 2026
+- Last updated: 17 December 2026
 - Status: Maintained overview for people
 - Related framing: [Agent instructions](../../AGENTS.md)
 - Related rules: [docs_folder_system](../../skills/docs_folder_system/SKILL.md)
-- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124)
+- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124), [Issue 159](https://github.com/jeromeetienne/coding_agent_plugins/issues/159)
 
 This folder explains the concept Symbiospec to a person. Symbiospec is a shared product specification that humans can read and approve, and that coding agents use to guide the implementation and the verification of the software.
+
+[Project Intent](what_is_symbio_spec.md#11-project-intent) explains why a project exists, what matters to the people the project serves today, and which principles can guide choices left open by the specification.
 
 Initialization, Update, and Realignment maintain Symbiospec. Initialization establishes a baseline and may continue incrementally in uncovered areas while Update maintains already established areas. Update and Realignment repeat throughout development. The two audits provide explicitly requested reviews.
 
