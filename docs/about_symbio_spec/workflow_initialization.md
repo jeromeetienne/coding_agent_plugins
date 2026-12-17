@@ -1,11 +1,11 @@
 # Initialization
 
 - Created: 16 November 2026
-- Last updated: 16 November 2026
+- Last updated: 17 December 2026
 - Status: Maintained explanation of a Symbiospec workflow for people
 - Related framing: [Agent instructions](../../AGENTS.md)
 - Related rules: [docs_folder_system](../../skills/docs_folder_system/SKILL.md)
-- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124), [Issue 131](https://github.com/jeromeetienne/coding_agent_plugins/issues/131)
+- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124), [Issue 131](https://github.com/jeromeetienne/coding_agent_plugins/issues/131), [Issue 160](https://github.com/jeromeetienne/coding_agent_plugins/issues/160)
 
 Initialize starts Symbiospec in a project.
 
@@ -20,6 +20,12 @@ Slow growth is necessary because an incorrect concept makes errors in all the de
 For the fictional note editor in the [specification example](specification_example.md), the coding agent first inspects saving one Note. The coding agent prepares the Note definition, save expectations, evidence, uncertainties and the relationship to the Save control. The human reviews the prepared decisions and can accept, reject, revise or defer each decision. Questions requiring substantial new investigation move into a later batch.
 
 After actual approval, the coding agent records the source and scope of the decision, updates the topic and coverage records, and checks navigation and consistency. Saving one Note can be an approved baseline while sharing and deletion remain unexamined. An earlier specification is preserved and incrementally migrated rather than discarded; an unknown approval history stays explicit.
+
+## Project Intent Interview
+
+If the repository already uses Symbiospec, ask for a Project Intent Interview when you want to record why the project exists, what matters now, or a principle that guides choices. Bring any existing project brief. The interviewer reads the brief, asks one question at a time about what is still unclear, and keeps a draft you can inspect.
+
+You can pause and return to the saved draft and next question. You can also correct and confirm the exact wording of one principle while other questions remain open. The confirmed wording goes into Project Intent with its approval evidence. [Project Intent Interview instructions](../../skills/symbio_spec/references/workflow_project_intent_interview.md)
 
 ## Related workflows and instructions
 
