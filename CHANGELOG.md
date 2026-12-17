@@ -5,6 +5,15 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Release notes
+
+Symbiospec now gives maintainers a place to record why a project exists and which principles should guide open decisions. Maintainers can capture Project Intent one question at a time and resume the interview from a saved draft.
+
+### Added
+
+- Add optional Project Intent in Symbiospec format `3.2.0` for founding motivation, current purpose, and guiding principles. Project Intent can guide open choices within approved requirements. Migration from `3.1.1` updates the format version and preserves existing content. Returning to `3.1.1` after adopting Project Intent requires a separately approved plan to preserve the content. [Pull request 161](https://github.com/jeromeetienne/coding_agent_plugins/pull/161)
+- Add the optional Project Intent Interview for projects already using Symbiospec. Save draft wording and the next unanswered question in an existing or new proposal, then record each confirmed passage through the existing decision process as the interview progresses. [Pull request 162](https://github.com/jeromeetienne/coding_agent_plugins/pull/162)
+
 ## [0.6.0] - 2026-12-17
 
 ### Release notes
@@ -145,7 +154,7 @@ The initial collection brings four shared coding-agent workflows together for in
 - Add `git_cleanup_adviser` for evidence-based advice about branches and worktrees; the review removes nothing. [Commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/46b72f775340e0d92f64d0ebb8ebccd007da0d60)
 - Add `context_md_system` for maintaining concise folder purpose, entry points, and rules in `CONTEXT.md` files. [Commit](https://github.com/jeromeetienne/coding_agent_plugins/commit/46b72f775340e0d92f64d0ebb8ebccd007da0d60)
 
-[Unreleased]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.6.0...HEAD
+[Unreleased]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.6.0...main
 [0.6.0]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/jeromeetienne/coding_agent_plugins/compare/0.3.0...0.4.0
