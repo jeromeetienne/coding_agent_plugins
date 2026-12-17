@@ -1,11 +1,11 @@
 # What Symbiospec is
 
 - Created: 28 October 2026
-- Last updated: 16 November 2026
+- Last updated: 17 December 2026
 - Status: Maintained explanation of the concept Symbiospec for people
 - Related framing: [Agent instructions](../../AGENTS.md)
 - Related rules: [docs_folder_system](../../skills/docs_folder_system/SKILL.md)
-- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124)
+- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124), [Issue 159](https://github.com/jeromeetienne/coding_agent_plugins/issues/159)
 
 ## 0. Introduction
 
@@ -24,6 +24,18 @@ Symbiospec is a shared product specification. Humans can read and approve Symbio
 Symbiospec describes the concepts of the product, the expected behaviours, the user interface, the styling, the supported platforms, and the overall organization of the system. Symbiospec does not describe each line of code.
 
 Optional user scenarios connect these areas through a person’s goal, actions and expected outcome. Human approval establishes the intended journey; a separate specification review checks whether the descriptions support the journey, and software verification records what was actually checked in the application. The [User scenarios workflow](workflow_user_scenarios.md), [Symbiospec Audit for self-consistency](workflow_audit_self_consistency.md), and [Symbiospec Audit for software compliance](workflow_audit_software_compliance.md) explain the journeys and the two explicitly requested audits.
+
+### 1.1. Project Intent
+
+Start at the Symbiospec overview or index in your project and follow the link to `docs/symbio_spec/project_intent/` when the project has added Project Intent. The folder can grow as there is more to record.
+
+- **Founding motivation** explains the problem that led to the project, who experienced the problem, and why starting the project was worthwhile.
+- **Current purpose** explains who the project serves today and what the project should make easier or possible for those people.
+- **Guiding principles** explain which priorities can help a contributor choose between options that fit the approved specification.
+
+For example, consider a workspace for people whose work is often interrupted. The approved specification allows the contributor to choose the opening screen. A principle to make interrupted work easy to resume favours reopening the last workspace. On a shared device, reopening the workspace might expose the previous person's work. Bring that choice to the maintainer to weigh ease of resuming against privacy. If an approved requirement already sets the opening screen, follow that requirement until a change is authorized.
+
+An existing project can add Project Intent when the maintainer confirms useful material. A maintained project brief or set of principles can be linked from the folder. See the [Project Intent format](../../skills/symbio_spec/references/format.md#6-project-intent).
 
 ## 2. Purpose
 
@@ -62,7 +74,7 @@ Symbiospec is the short form of "Symbiotic Spec", the name that [issue #10](http
 
 | Subject | Current instructions | Limit |
 | --- | --- | --- |
-| Location and format | Markdown project data under `docs/symbio_spec/`, six areas, decisions and coverage records. | Historical `docs/agent_rules` paths do not select a new project's location. |
+| Location and format | Markdown project data under `docs/symbio_spec/`, six areas, optional Project Intent, decisions and coverage records. | Historical `docs/agent_rules` paths do not select a new project's location. |
 | Folder responsibilities | Area overviews state contents, exclusions and references; indexes list children. | No additional structured folder-contract format is required. |
 | Concepts and aliases | Canonical definitions, stable document or heading references, evidence and human decisions. | No mandatory identifier scheme or blind rename of code, stored data or external interfaces. |
 | User scenarios | Human-supplied or generated journeys, with separate approval, specification review and software verification. | Generated journeys remain proposals until approved; approval does not prove software behaviour or settle missing product decisions. |
