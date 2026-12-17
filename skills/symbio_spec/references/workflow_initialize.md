@@ -35,6 +35,8 @@ Start with a bounded, read-only inspection. Identify existing specifications and
 
 For Project Intent, look for a project brief, maintained documentation, and statements from the people responsible for the project. Ask which sources describe the current direction and which describe earlier goals. Link to maintained sources and prepare any interpretation or summary for confirmation. If the founding account is missing or incomplete, record the known facts with their sources and leave gaps explicit. Observed behaviour can suggest a question for the maintainer about a principle. Establish the principle from confirmed intent.
 
+Offer the optional [Project Intent Interview](workflow_project_intent_interview.md) when a maintainer wants to add or extend Project Intent in a repository that already uses Symbiospec. Build on a usable brief and interview only for the gaps.
+
 Slow growth means constructing a small, trusted foundation and expanding through repeated human-reviewed cycles. Prioritize the most evident, well-supported concepts rather than the largest features. A mistaken early concept can affect many later descriptions; small validated increments limit that propagation and let the human understand and control the process.
 
 Each cycle follows the steps below. The steps apply to the selected increment, not to the whole application.

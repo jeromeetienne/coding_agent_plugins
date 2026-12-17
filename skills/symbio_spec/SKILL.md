@@ -1,6 +1,6 @@
 ---
 name: symbio_spec
-description: Create and maintain Symbiospec, the shared product specification in docs/symbio_spec/. Use to initialize Symbiospec for new or existing software, update the specification alongside authorized software changes, request Symbiospec Audit for self-consistency or Symbiospec Audit for software compliance, create or review human-approved user scenarios, or resolve drift between the specification, software, and tests.
+description: Create and maintain Symbiospec, the shared product specification in docs/symbio_spec/. Use to initialize Symbiospec for new or existing software, update the specification alongside authorized software changes, conduct or resume a Project Intent Interview, request Symbiospec Audit for self-consistency or Symbiospec Audit for software compliance, create or review human-approved user scenarios, or resolve drift between the specification, software, and tests.
 ---
 
 # Symbiospec
@@ -26,6 +26,7 @@ Read [format.md](references/format.md) and the detected version's complete defin
 | Start a new project with Symbiospec | [Initialize Symbiospec](references/workflow_initialize.md): initialize the structure and templates, then use Update as development begins. |
 | Introduce Symbiospec into existing software | [Initialize Symbiospec](references/workflow_initialize.md) through slow growth: establish a small validated foundation and expand iteratively. |
 | Adopt existing specifications | [Initialize Symbiospec](references/workflow_initialize.md): inspect and preserve useful content and approvals; propose incremental content adoption from other systems. Published Symbiospec format conversion runs automatically first. |
+| Start, resume, or extend Project Intent in a repository using Symbiospec | [Project Intent Interview](references/workflow_project_intent_interview.md) to review sources, save an interview draft, and confirm wording in useful increments. |
 | Develop an authorized software change with an established Symbiospec | [Update Symbiospec as the software changes](references/workflow_update.md): update the affected specifications in the same task. |
 | Design from a human-provided batch, generate proposed user scenarios from Symbiospec or software, or review, revise or retire user scenarios | [User scenarios](references/workflow_user_scenarios.md): record source, approval, journey, proposed changes, specification findings and software verification separately. |
 | Check whether approved Symbiospec descriptions agree internally | [Symbiospec Audit for self-consistency](references/workflow_audit_self_consistency.md): review the requested specification scope without testing software. |
@@ -48,9 +49,9 @@ Keep checks scoped to the request. A request to inspect or review permits invest
 
 ## 4. Prepare human review
 
-Complete the investigation and prepare several concrete decisions before requesting the human's attention. Each proposal includes its reason, evidence, example, affected scope, consequences, and dependencies.
+For a [Project Intent Interview](references/workflow_project_intent_interview.md), ask one focused question at a time and confirm the exact wording of each passage. For other workflows, complete the investigation and prepare several concrete decisions before requesting the human's attention. Each proposal includes its reason, evidence, example, affected scope, consequences, and dependencies.
 
-Present the prepared decisions in quick succession and record accept, reject, revise, or defer. Do not perform lengthy new investigations between short answers. Carry questions needing substantial new analysis into a later batch. Apply authorized decisions, check coherence, and return changed product meaning for review before adoption.
+When reviewing a prepared batch, present the decisions in quick succession and record accept, reject, revise, or defer. Do not perform lengthy new investigations between short answers. Carry questions needing substantial new analysis into a later batch. Apply authorized decisions, check coherence, and return changed product meaning for review before adoption.
 
 Keep human-facing documents easy to navigate: a short numbered introduction, numbered headings and subheadings, and short paragraphs beneath headings. Avoid repeating entire specifications in summaries, indexes, or review records.
 
