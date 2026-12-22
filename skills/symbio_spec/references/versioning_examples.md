@@ -18,13 +18,14 @@ Use this outcome matrix for every entry point:
 | --- | --- |
 | Unversioned | Adopt `1.0.0`, verify existing bytes, then automatically migrate to the latest registered target. |
 | Explicit `1.0.0` | Automatically migrate, even though the source definition is retained and readable. |
+| Format `3.2.0` without Project Intent | Add the missing Project Intent files and links through the [4.0.0 migration](migration-3.2.0-to-4.0.0.md). |
 | Latest published format | Proceed without migration or metadata rewrites; compare the format-check inventory before and after. |
 | Older format plus explicit instruction forbidding changes | Leave every path and byte unchanged, report the conflict, and stop dependent work. |
 | Unknown, newer, malformed or unreadable version | Stop without mutation or guessing; report source, target and exact problem. |
 | Missing definition or forward conversion | Stop without mutation, including adoption, rather than partially preparing an unavailable path. |
 | Failed or interrupted conversion | Keep the interruption marker and recovery evidence; do not begin normal work on either partially written output or the older source. |
 
-Reject a missing component, a leading zero, a release suffix, duplicate version fields, and an empty field. Reject unknown `1.1.0` and `4.0.0` without mutation. An absent folder requires authorized initialization; a request to inspect an absent folder must not create a specification. Installation that only copies skill files makes no project-data changes and defers the check to first use. Select future targets from the registry's ordered published list; do not assume any version is permanently latest.
+Reject a missing component, a leading zero, a release suffix, duplicate version fields, and an empty field. Reject unknown `1.1.0` and newer unregistered `5.0.0` without mutation. An absent folder requires authorized initialization; a request to inspect an absent folder must not create a specification. Installation that only copies skill files makes no project-data changes and defers the check to first use. Select future targets from the registry's ordered published list; do not assume any version is permanently latest.
 
 ## 3. Consecutive migration and preservation
 
