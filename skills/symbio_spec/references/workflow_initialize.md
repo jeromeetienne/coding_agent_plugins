@@ -2,15 +2,13 @@
 
 Before setup, follow [version detection and migration](versioning.md). Existing unversioned folders start at effective format `1.0.0`; automatically adopt the version record without changing existing content during that step, then complete the forward path to the latest installed published format before initialization continues. Unsupported formats or an incomplete migration must be resolved before initialization continues.
 
-For either workflow below, follow the current [repository structure](format.md#1-repository-structure), [add the repository instruction pointer](#3-add-the-repository-instruction-pointer), and [verify initialization](#4-verify-initialization).
+During initialization or configuration, apply the current [repository structure](format.md#1-repository-structure), [add the repository instruction pointer](#3-add-the-repository-instruction-pointer), and [verify initialization](#4-verify-initialization). When configuring an existing specification, complete the folder layout and navigation within the scope of the configuration request.
 
 If proposals already exist, [inspect the proposals and their index](proposal_resolution.md#3-inspect-existing-proposals) and handle settled material within the authorized scope.
 
 ## 1. New software
 
-Read [format.md](format.md), repository instructions, and existing documentation. Create the agreed structure at `docs/symbio_spec/`, including `format-version.md` with the latest published version from the installed registry (currently `3.2.0`), folder contracts in the overviews, and accurate navigation in the indexes. Include the version record in the initial root index. For an empty history, create the decisions and coverage overviews and indexes with the empty status shown below. Create dated folders and topic summaries only when actual records exist. Keep product content limited to decisions and evidence supplied during the authorized work.
-
-Use the maintainer’s account of what prompted the project, who the project should serve now, and which priorities should guide choices across the project. Ask the maintainer about any of these questions that are still open. Use a concrete choice to test a broad principle. Ask what the preferred outcome would be and where the principle would stop applying. Start [Project Intent](format.md#6-project-intent) with the material the maintainer confirms. When only part of the founding motivation, current purpose, or guiding principles is known, record the available part and leave the rest open.
+Read [format.md](format.md), repository instructions, and existing documentation. Create the agreed structure at `docs/symbio_spec/`, including `format-version.md` with the latest published version from the installed registry (currently `4.0.0`), folder contracts in the overviews, and accurate navigation in the indexes. Include the version record in the initial root index. For an empty history, create the decisions and coverage overviews and indexes with the empty status shown below. Create dated folders and topic summaries only when actual records exist. Keep product content limited to decisions and evidence supplied during the authorized work.
 
 A human-provided [batch of user scenarios](workflow_user_scenarios.md#13-start-with-a-human-provided-batch) can start product design before every supporting description exists. Organize the journeys, identify shared concepts and missing decisions, then develop supporting descriptions in small coherent increments. Create the optional user scenario folder only when useful user scenarios exist; do not fabricate journeys or approvals. Then use Update as the first concepts and capabilities are developed. Product decisions already supplied by the human can populate the specification within their actual scope.
 
@@ -18,10 +16,11 @@ Existing `1.0.0` folders are automatically migrated before normal initialization
 
 ### 1.1. Empty indexes
 
-Write an explicit empty status in each applicable overview and index. The table gives example wording for the four indexes under `docs/symbio_spec/`. Keep the surrounding metadata and navigation, including links from the decisions and coverage indexes to their summary indexes.
+Write an explicit empty status in each applicable overview and index. The table gives example wording for empty indexes under `docs/symbio_spec/`. Keep the surrounding metadata and navigation, including links from the decisions and coverage indexes to their summary indexes.
 
 | Index | Example wording |
 | --- | --- |
+| `project_intent/index.md` | No Project Intent has been recorded yet. |
 | `decisions/index.md` | No product decisions have been recorded yet. |
 | `decisions/summaries/index.md` | No decision summaries have been recorded yet. |
 | `coverage/index.md` | No coverage examinations have been recorded yet. |
@@ -32,10 +31,6 @@ Write an explicit empty status in each applicable overview and index. The table 
 For a request to generate user scenarios from existing software, use the [software starting path](workflow_user_scenarios.md#12-generate-from-existing-software) to propose goal-oriented journeys for human review, then establish their supporting descriptions through the cycles below.
 
 Start with a bounded, read-only inspection. Identify existing specifications and approvals before creating competing documents. If earlier specifications exist, preserve useful content and propose moves or splits incrementally. Do not treat an uncertain approval history as approval.
-
-For Project Intent, look for a project brief, maintained documentation, and statements from the people responsible for the project. Ask which sources describe the current direction and which describe earlier goals. Link to maintained sources and prepare any interpretation or summary for confirmation. If the founding account is missing or incomplete, record the known facts with their sources and leave gaps explicit. Observed behaviour can suggest a question for the maintainer about a principle. Establish the principle from confirmed intent.
-
-Offer the optional [Project Intent Interview](workflow_project_intent_interview.md) when a maintainer wants to add or extend Project Intent in a repository that already uses Symbiospec. Build on a usable brief and interview only for the gaps.
 
 Slow growth means constructing a small, trusted foundation and expanding through repeated human-reviewed cycles. Prioritize the most evident, well-supported concepts rather than the largest features. A mistaken early concept can affect many later descriptions; small validated increments limit that propagation and let the human understand and control the process.
 
@@ -87,6 +82,6 @@ Add a short Symbiospec section to the repository's existing coding-agent instruc
 
 - Start from the active coding-agent instructions and follow the links to the installed Symbiospec skill and the project specification index. If the repository uses The Rules of the Repo, follow the existing route through the rules list and the Symbiospec configuration and check that the routes to other rules still work.
 - Follow the project index to `decisions/index.md`, `decisions/summaries/index.md`, `coverage/index.md`, and `coverage/summaries/index.md`. Open all four before reporting initialization complete. Check that each empty index explicitly states that there are no records of its kind, following [the example wording](#11-empty-indexes). For populated indexes, verify the links to the existing records, folders or summaries.
-- If Project Intent exists, follow the links from the Symbiospec root overview and index. Verify that available material is findable, links work, and the current purpose is distinguishable from founding history. Check the sources and confirmation before treating a principle as current.
+- Check that the [initial folder layout](format.md#1-repository-structure) is complete. Follow the overview and index links required by the format. Verify the empty status of new empty indexes, and check that repeated setup preserves existing content and links without adding duplicate entries.
 - If Proposals exists, [verify the active proposal index](proposal_resolution.md#2-verify-the-active-index).
 - For a structure-only initialization, verify that there are no new dated decision or examination files, topic summaries, or approved product descriptions. For initialization that includes actual decisions or examinations, check that each record has supporting evidence within the authorized scope.

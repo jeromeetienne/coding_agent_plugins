@@ -1,13 +1,13 @@
 # Initialization
 
 - Created: 16 November 2026
-- Last updated: 17 December 2026
+- Last updated: 22 December 2026
 - Status: Maintained explanation of a Symbiospec workflow for people
 - Related framing: [Agent instructions](../../AGENTS.md)
 - Related rules: [docs_folder_system](../../skills/docs_folder_system/SKILL.md)
-- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124), [Issue 131](https://github.com/jeromeetienne/coding_agent_plugins/issues/131), [Issue 160](https://github.com/jeromeetienne/coding_agent_plugins/issues/160)
+- Related issue: [Issue 15](https://github.com/jeromeetienne/coding_agent_plugin/issues/15), [Issue 10](https://github.com/jeromeetienne/coding_agent_plugin/issues/10), [Issue 11](https://github.com/jeromeetienne/coding_agent_plugin/issues/11), [Issue 124](https://github.com/jeromeetienne/coding_agent_plugins/issues/124), [Issue 131](https://github.com/jeromeetienne/coding_agent_plugins/issues/131), [Issue 160](https://github.com/jeromeetienne/coding_agent_plugins/issues/160), [Issue 168](https://github.com/jeromeetienne/coding_agent_plugins/issues/168)
 
-Initialize starts Symbiospec in a project.
+Initialize starts Symbiospec in a project. Initialization and configuration give Project Intent an overview and an index linked from the main Symbiospec overview and index. The Project Intent index can start empty. On first use of the updated skill, projects on older formats migrate to format `4.0.0`, which fills in missing Project Intent files and links. Existing content and links are preserved.
 
 - New software: the coding agent creates the folder structure. The empty templates are not approved definitions. Then the project starts to use update.
 - Existing software: the coding agent uses slow growth. The coding agent finds a few clear concepts, the human approves the concepts, and the coding agent documents a small part of the product around the concepts. Then the cycle starts again with the next concepts. The existing code is evidence, but the existing code is not automatically the intended behaviour.
