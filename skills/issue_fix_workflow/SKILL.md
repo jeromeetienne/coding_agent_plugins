@@ -78,7 +78,7 @@ Run the configured focused checks, the tests added or changed by the fix, and th
 
 ### After merging
 
-1. In the same session, identify the exact revision the merge put on the target branch from the merge result or issue tracker. Fetch and check out that revision in an isolated worktree, then run the same focused checks there. The current tip can already contain another merge. Apply [Full suite after merging](#full-suite-after-merging) before completing the fix or batch group.
+1. In the same session, identify the exact revision the merge put on the target branch from the merge result or issue tracker. Fetch and check out that revision in an isolated worktree, then run the same focused checks there. The current tip can already contain another merge. Once the focused checks pass, apply the [full suite reminder policy](#full-suite-after-merging).
 2. Continue completion only after all commands pass. If this verification fails or cannot finish, report the landed revision, failing or incomplete commands, and log locations immediately in the active conversation. Keep the worktree and logs. Keep affected issues open and reopen any affected issue that the issue tracker closed automatically.
 3. If verification fails after merging, pause unrelated merges. An approved corrective change can merge after it passes the same steps before merging. Resume unrelated merges only after the required commands pass on the target branch.
 
@@ -88,20 +88,45 @@ At each verification step, a failed or incomplete required command blocks that s
 
 ## Full suite after merging
 
-Both workflows read the full test command and interval from the same “Issue Fix Workflow values” section. A merge into the configured target branch starts the check. If the full test command is “none”, skip the full suite.
+Both workflows read the Full test command and Full test interval in hours from the same “Issue Fix Workflow values” section. If the Full test command is `none`, skip the reminder and the record check.
 
-- **Positive interval.** After a single fix or each batch group lands, read the last completed run. Run the full suite if there is no valid record or its completion time is at least the configured interval ago. Otherwise, report when the previous run completed and skip the full suite. A completed failure counts when deciding when the next run is due.
-- **Zero interval.** Run the full suite once for a single fix. For a batch, wait until all groups have merged or stopped, then test the exact revision from the last group that landed. A batch that lands no groups runs no full suite.
+- **Positive interval.** Check after the focused checks pass on a landed single fix or batch group. The full suite is due if there is no valid completed run on record or the elapsed time since the recorded completion is at least the configured interval. Count both passing and failing completed runs.
+- **Zero interval.** The full suite is due after every landed single fix. For a batch, check once after all groups have merged or stopped, provided at least one group landed and passed its landed focused checks. A batch that lands no groups has no reminder.
 
-When due, run the full suite in the same issue conversation on the exact revision reported by the merge. Use an isolated checkout of that revision, the configured working directory, and any required preparation. Wait for the result and report it with the log path before completing the fix or group. Apply the [landed recovery steps](#after-merging) if the run fails or is interrupted. Retry an interrupted run on the same revision. After correcting the test environment, retry on the same revision. If a corrective change is needed, run the full suite on the exact revision where the correction lands before resuming unrelated merges.
+When due, show the reminder in the completion message for the fix, batch group, or batch, as applicable. Include the actual time elapsed since the last completed run and the configured interval. If there is no valid completed run on record, say that the full suite is due and state the configured interval. If the record is unreadable, report the record problem in the reminder. Leave the record unchanged when showing the reminder so the next applicable completion can remind the developer again while the full suite is due. Complete the issue or group once its required focused checks and other completion steps pass. The developer can launch the full suite later in a separate coding agent session.
+
+### Reminder format
+
+Put the literal divider line `******************** REMINDER ********************` above and below the whole reminder. Leave one blank line between each divider and the reminder content. Display both divider lines in red if the interface supports text color. Otherwise use the same plain-text lines. Put the prompt in a fenced block inside the dividers so the developer can copy it. Use the actual project values and replace every placeholder when displaying the following example.
+
+******************** REMINDER ********************
+
+The last full project test finished 7 hours ago. The configured interval is 4 hours. The full project test suite is due.
+
+When you have time, paste this prompt into a separate coding agent session.
+
+```text
+Run the full test suite for <repository name and remote URL>.
+The main checkout is at <absolute path>.
+Fetch the latest <target branch> revision from the remote when this session starts. Test that exact revision in an isolated checkout.
+Working directory relative to the isolated checkout: <working directory>.
+Preparation: <preparation steps or none>.
+Full test command: <complete command>.
+Save the output to a separate log outside the isolated checkout. Report the exact tested revision, result, and absolute log path.
+Follow the lock and record instructions under “Full test record” in <direct link to the instructions>. Record the completion time in Coordinated Universal Time, exact tested revision, pass or fail result, and absolute log path in .agents/issue_workflow_last_full_test.yaml in the main checkout. Preserve the previous record if the run cannot start or is interrupted.
+```
+
+******************** REMINDER ********************
 
 ### Full test record
 
-Use `.agents/issue_workflow_last_full_test.yaml` in the main checkout. Use the same local lock at `.agents/issue_workflow_full_test.lock` from the time you read the record until you finish saving the result. If another issue thread holds the lock, wait and then check the record again. Keep the record, lock, and logs out of Git.
+Read `.agents/issue_workflow_last_full_test.yaml` in the main checkout for the reminder. The record is replaced atomically by the separate test session, so the reminder can read the last completed result while a test is running.
+
+In the separate test session, acquire the shared local lock at `.agents/issue_workflow_full_test.lock` before reading the record. If another test session holds the lock, wait, then read the record. Hold the lock through the test and record update, and release it when the attempt ends. Keep the record, lock, and logs out of Git.
 
 Save a separate log for each attempt outside the isolated checkout. Record a completed pass or failure. If the run cannot start or is interrupted, report the attempt and keep the previous record. Report an unreadable record as a verification problem.
 
-Record the completion time in Coordinated Universal Time (UTC), the exact revision, whether the run passed or failed, and the absolute log path. Write the new record beside the old one and replace it in a single rename. Report a write failure as incomplete verification. Include the comments and source links below every time. Keep a copy of the result with the fix or batch progress so resuming the same landed verification can reuse it.
+Record the completion time in Coordinated Universal Time (UTC), the exact revision, whether the run passed or failed, and the absolute log path. Write the new record beside the old one and replace it in a single rename. Report a write failure as incomplete verification. Include the comments and source links below every time.
 
 ```yaml
 # Last completed full test run for the shared issue workflows.

@@ -61,7 +61,7 @@ Each helper agent starts empty. A brief file stops each helper agent from readin
 
 1. For each group, create one temporary worktree with the value "Worktree creation command". Name the temporary branch after the group and the parent issue number, for example `settings-page-194`. Copy into the worktree the local files that the main checkout needs to run and that Git does not track, for example the file `.env`.
 2. Start one helper agent for each group, with its brief file. Start the independent groups at the same time. Start a group only after each group it depends on is merged and passes verification on the target branch. Create its worktree from the target branch after that verification passes.
-3. During the work, the helper agent runs tests added or modified by the group and the tests of affected behavior. The main session handles the full suite after merging.
+3. During the work, the helper agent runs tests added or modified by the group and the tests of affected behavior. The main session shows the full suite reminder when due.
 4. The helper agent updates the documents, the tests, the `CONTEXT.md` files, and the specifications of its change, as for any change.
 
 ### 2.6. Check each group
@@ -86,7 +86,7 @@ Complete explicitly approved groups one at a time. Independent groups can still 
 
 1. Commit the reviewed changes with a message that names each sub-issue with `fixes #<number>`. Create the pull request with the command "create a pull request". If completion resumes after another round of review, commit the reviewed revisions and update the existing pull request.
 2. Follow [Before merging](../issue_fix_workflow/SKILL.md#before-merging) to verify and merge into the value "Target branch".
-3. Follow [After merging](../issue_fix_workflow/SKILL.md#after-merging). Record the exact landed revision of each group. With a positive interval, check whether the full suite is due after this merge. With a zero interval, apply the batch full run step in [2.9](#29-send-one-short-final-message) when all groups have merged or stopped. Wait for the required landed checks before merging another group, starting a dependent group, cleaning up, or closing the group's sub-issues. Follow the shared recovery instructions if verification fails.
+3. Follow [After merging](../issue_fix_workflow/SKILL.md#after-merging). Record the exact landed revision of each group. With a positive interval, include any due full suite reminder in the group completion message. With a zero interval, apply the reminder step in [2.9](#29-send-one-short-final-message). Wait for the required landed checks before merging another group, starting a dependent group, cleaning up, or closing the group's sub-issues. Follow the shared recovery instructions if verification fails.
 4. Delete the temporary branch locally and on the remote repository, and remove the group's temporary worktrees. Never delete the target branch.
 5. Close the group's sub-issues that are still open with the command "close an issue".
 
@@ -94,7 +94,7 @@ Complete explicitly approved groups one at a time. Independent groups can still 
 
 When every group is merged or stopped:
 
-1. With a zero interval and a configured full suite, apply the [full suite policy](../issue_fix_workflow/SKILL.md#full-suite-after-merging) to the exact revision from the last group that landed, if any. This also applies if a remaining group stopped after that merge. Reuse the saved result if the run has already finished. On failure or interruption, apply the shared recovery instructions and keep the parent and affected sub-issues open or reopen them. Close the parent issue when all its sub-issues are closed, the landed focused checks have passed for every merged group, and any required zero-interval full run has passed.
+1. With a zero interval, apply the [full suite reminder policy](../issue_fix_workflow/SKILL.md#full-suite-after-merging) once in the final batch message after all groups have merged or stopped. Close the parent issue when all its sub-issues are closed and the landed focused checks have passed for every merged group.
 2. Rename the chat, as the value "Chat rename" says.
 3. Send one short message to the developer:
    - What is merged, with the pull requests and the places to look at, for example the website addresses.
