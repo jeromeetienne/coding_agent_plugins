@@ -47,7 +47,7 @@ This example uses a GitHub project with local tests and type checks. Replace the
 - Chat rename: not available.
 ```
 
-Keep the values in the receiving project, outside the reusable skill folder. See [Required verification](SKILL.md#required-verification) for the checks both workflows require. See [Full suite after merging](SKILL.md#full-suite-after-merging) for how the issue conversation checks when the suite is due.
+Keep the values in the receiving project, outside the reusable skill folder. See [Required verification](SKILL.md#required-verification) for the checks both workflows require. See [Full suite after merging](SKILL.md#full-suite-after-merging) for when the workflow shows a reminder and how to use the prompt to run the full suite in a separate coding agent session.
 
 ## Concrete example
 
@@ -58,7 +58,7 @@ Illustrative issue 35 says that opening an empty project shows an error and requ
 1. **Issue Fix Setup:** read issue 35 and its comments, attempt the configured chat rename, and create `.agents/worktrees/open-empty-project-35` using the configured command.
 2. **Issue Fix Implementation:** correct the empty-project behaviour and update relevant documents and tests in that worktree. Leave the change uncommitted.
 3. **Issue Fix Review.** Once all required verification commands pass, send the numbered review procedure shown below and wait for the developer to review the result. Once the developer reports reviewing the result, explain the completion actions in a separate message and ask “Do you approve the reviewed issue fix for completion?” Requested corrections return to Issue Fix Implementation and restart Issue Fix Review.
-4. **Issue Fix Completion.** After approval, commit with `fixes #35` and create the pull request. Verify the approved changes combined with the latest remote target branch before merging. Run the focused checks and the example’s zero-interval full suite on the exact revision that landed on the target branch before completion. Whoever started each process for the issue fix stops that process. The coding agent verifies that the processes have exited before removing the temporary worktree, then deletes the temporary branch and closes the issue. See [Issue Fix Completion](SKILL.md#issue-fix-completion) if a process is still running or its exit cannot be verified.
+4. **Issue Fix Completion.** After approval, commit with `fixes #35` and create the pull request. Verify the approved changes combined with the latest remote target branch before merging. Run the focused checks on the exact revision that landed on the target branch before completion. Include the example’s zero-interval full suite reminder in the completion message. Whoever started each process for the issue fix stops that process. The coding agent verifies that the processes have exited before removing the temporary worktree, then deletes the temporary branch and closes the issue. See [Issue Fix Completion](SKILL.md#issue-fix-completion) if a process is still running or its exit cannot be verified.
 
 ### First Issue Fix Review message
 
