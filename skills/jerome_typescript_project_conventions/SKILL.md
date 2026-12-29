@@ -11,6 +11,7 @@ Use this skill for project conventions. Follow the receiving repository’s appr
 
 - Organize the project code in one monorepo using pnpm workspaces. Define the workspace packages in `pnpm-workspace.yaml` at the repository root.
 - Put project documentation in `docs/` at the repository root.
+- Every package must have a `README.md` at its root, alongside `package.json`. The `README.md` explains what the package does and how to use it.
 - Put each package’s source files in `src/` and its tests in `tests/`, both relative to the package root.
 - Use `.ts` for every TypeScript file, including tests, project scripts, and files that use ECMAScript modules.
 - Use the Node.js built-in test runner (`node:test`) or Vitest, depending on the project. Follow the project’s existing choice when it has one.
@@ -19,7 +20,7 @@ Use this skill for project conventions. Follow the receiving repository’s appr
 
 - If the package exports a library, use `src/index.ts` for its public exports. Put only export statements in this file.
 - If the package provides a command-line interface, use `src/cli.ts` as its entry point. Keep the command implementation in subfolders.
-- Put every other TypeScript file under `src/` in a subfolder named for what the files in it do.
+- `index.ts` and `cli.ts` are the only TypeScript files allowed directly in `src/`. Put every other TypeScript file under `src/` in a subfolder named for what the files in it do.
 
 ## Organize a website within a package
 
