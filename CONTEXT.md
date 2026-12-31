@@ -4,6 +4,7 @@
 The standalone repository for shared workflow skills and Jérôme Étienne’s personal coding styles that other projects can install.
 
 ## Key Exports & Entry Points
+- [packages/](packages/CONTEXT.md): executable packages distributed separately from the workflow skills.
 - `skills/`: the skill folders, each with instructions for the coding agent in `SKILL.md` and an overview of its purpose for people in `README.md`.
 - [README.md](README.md): installation commands, receiving-project configuration, and skill maintenance.
 - [CHANGELOG.md](CHANGELOG.md): release notes and evidence-linked changes for the repository's version tags.

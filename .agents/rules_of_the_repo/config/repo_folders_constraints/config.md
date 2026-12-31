@@ -6,13 +6,15 @@ These rules record the approved responsibilities of the folders below. Changes t
 
 | Folder | Does | Never does | May import | Language and technologies | Workflow |
 | --- | --- | --- | --- | --- | --- |
+| `packages/symbiospec-view/` | Builds and previews Symbiospec pages. | Writes changes to the input Symbiospec. | No other package in this repository. | TypeScript, Node.js, Commander.js, and Bootstrap 6. | Follow the Issue Fix Workflow. |
 
 ## Other folders
 
 | Folder | Does | Never does | Language and technologies | Workflow |
 | --- | --- | --- | --- | --- |
 | `/` | Holds repository guidance, licensing, and the changelog. | Holds reusable skills outside `skills/`. | Root documents use Markdown. | Follow the repository rules. |
-| `skills/` | Holds reusable skill instructions, templates, and references as Markdown files only. | Contains scripts, executable programs, or other non-Markdown files, including Python, TypeScript, JavaScript, and shell scripts; holds repository-specific configuration. | Markdown (`.md`) files only, including all subfolders. | Make reusable skill changes here; keep executable tools in separate repositories and link to those tools from the Markdown instructions. |
+| `packages/` | Holds executable packages. | Holds reusable skill instructions. | Use the technology rules for each package. | Follow the Issue Fix Workflow. |
+| `skills/` | Holds reusable skill instructions, templates, and references as Markdown files only. | Contains scripts, executable programs, or other non-Markdown files, including Python, TypeScript, JavaScript, and shell scripts; holds repository-specific configuration. | Markdown (`.md`) files only, including all subfolders. | Make reusable skill changes here; link to executable tools from the Markdown instructions. |
 | `docs/` | Holds documentation for people and links to skill instructions. | Copies skill instructions. | Markdown. | Follow `docs_folder_system`. |
 | `docs/using_skills/` | Explains skill installation, configuration, and combinations. | Copies authoritative skill instructions. | Markdown. | Follow `docs_folder_system`; keep navigation short. |
 | `docs/contributing/` | Explains collection maintenance and publication. | Copies authoritative skill instructions. | Markdown. | Follow `docs_folder_system`; keep navigation short. |
