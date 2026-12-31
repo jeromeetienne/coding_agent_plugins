@@ -12,6 +12,8 @@ Start with [About Symbiospec](docs/about_symbio_spec/README.md), or explore the 
 
 Read the **[documentation website](https://jeromeetienne.github.io/coding_agent_plugin/)** or the [documentation overview](docs/README.md). The collection contains 17 skills: fifteen current skills, one draft skill, and one obsolete skill retained for existing projects. Installation currently selects individual skills; there is no plugin manifest.
 
+Use [Symbiospec View](packages/symbiospec-view/README.md) to generate HTML pages or preview a Symbiospec while editing.
+
 ## Choose skills
 
 Start with [How the skills work together](docs/using_skills/skills_together.md) for required dependencies, optional combinations, and complete examples. Each link below opens the skill’s introduction for people; exact coding-agent instructions are linked from that introduction.

@@ -1,0 +1,44 @@
+{
+  "name": "symbiospec-view",
+  "version": "0.1.0",
+  "description": "Build and preview a Symbiospec as HTML pages",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeromeetienne/coding_agent_plugins.git",
+    "directory": "packages/symbiospec-view"
+  },
+  "bin": {
+    "symbiospec-view": "./cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "cli.mjs",
+    "src/**/*.ts",
+    "src/site/theme.js"
+  ],
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false --include \"./src/**/*\" src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bootstrap": "6.0.0-alpha.2",
+    "bootstrap-icons": "1.13.1",
+    "commander": "^14.0.0",
+    "github-slugger": "^2.0.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
