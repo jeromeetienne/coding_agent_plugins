@@ -23,11 +23,11 @@ npx --yes --allow-git=all --package=github:jeromeetienne/coding_agent_plugins#ma
   symbiospec-view serve "/path/to/symbiospec"
 ```
 
-If your Symbiospec is in `/joke/symbiospec`:
+From a project checkout with the standard Symbiospec folder:
 
 ```sh
 npx --yes --allow-git=all --package=github:jeromeetienne/coding_agent_plugins#main -- \
-  symbiospec-view serve /joke/symbiospec
+  symbiospec-view serve ./docs/symbio_spec
 ```
 
 Symbiospec View picks a free local port. Open the address printed in the terminal. The preview refreshes as you save changes. Press Ctrl+C to stop the preview.
