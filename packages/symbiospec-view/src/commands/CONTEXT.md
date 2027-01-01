@@ -12,7 +12,7 @@ Writes a static site or serves a live preview from the same Symbiospec document 
 ## Rules
 
 - Commands read the source folder and write generated files only to the destination selected for the build.
-- Live preview uses a stable local port so the browser can reconnect after a development restart.
+- Live preview chooses a free local port by default. A caller can specify a port to reconnect at the same address after a development restart.
 
 ## Background
 

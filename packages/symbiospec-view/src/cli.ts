@@ -24,7 +24,7 @@ command.command('build')
 command.command('serve')
 	.description('Preview a Symbiospec in your browser and refresh on edits')
 	.argument('<source>', 'path to a Symbiospec folder')
-	.option('-p, --port <number>', 'local preview port (0 selects an available port)', String(Serve.DEFAULT_PORT))
+	.option('-p, --port <number>', 'local preview port (defaults to an available port)', '0')
 	.action(async (source: string, options: { port: string }) => {
 		const port = Number(options.port);
 		if (/^\d+$/.test(options.port) === false || port > 65535) {

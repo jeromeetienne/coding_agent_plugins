@@ -19,11 +19,11 @@ source='/absolute/path/to/your/docs/symbio_spec'
 git clone https://github.com/jeromeetienne/coding_agent_plugins.git "$checkout"
 pnpm --dir "$checkout" install --frozen-lockfile
 pnpm --dir "$checkout" --filter symbiospec-view run typecheck
-pnpm --dir "$checkout" --filter symbiospec-view run dev serve "$source"
+pnpm --dir "$checkout" --filter symbiospec-view run dev serve "$source" --port 49152
 ```
 
 If you already have a checkout, use its absolute path for `checkout` and skip the clone command.
 
-Editing a Symbiospec document refreshes the browser. Editing Symbiospec View code or browser assets under `src/` restarts the server. Keep the same browser tab open while the server restarts.
+Editing a Symbiospec document refreshes the browser. Editing Symbiospec View code or browser assets under `src/` restarts the server. Choose a free port with `--port` so the same browser tab reconnects when the server restarts.
 
 Use the color theme button on the right of the navigation bar to choose System, Dark, or Light. The browser remembers your choice between page visits. The static site and local preview serve Bootstrap 6 and Bootstrap Icons locally.

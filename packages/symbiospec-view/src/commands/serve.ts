@@ -18,10 +18,7 @@ const CHANGE_ROUTE = '/__symbiospec_changes';
 
 /** Runs the live preview on a local address. */
 export class Serve {
-	/** Stable local port so the browser can reconnect when the preview restarts. */
-	static readonly DEFAULT_PORT = 4173;
-
-	static async run(input: string, port = Serve.DEFAULT_PORT): Promise<string> {
+	static async run(input: string, port = 0): Promise<string> {
 		const root = await Documents.sourcePath(input);
 		await Documents.read(root);
 		const assets = await Assets.read();
