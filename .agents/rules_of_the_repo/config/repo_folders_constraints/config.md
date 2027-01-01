@@ -12,7 +12,7 @@ These rules record the approved responsibilities of the folders below. Changes t
 
 | Folder | Does | Never does | Language and technologies | Workflow |
 | --- | --- | --- | --- | --- |
-| `/` | Holds repository guidance, licensing, and the changelog. | Holds reusable skills outside `skills/`. | Root documents use Markdown. | Follow the repository rules. |
+| `/` | Holds repository guidance, licensing, the changelog, and pnpm workspace configuration. | Holds reusable skills outside `skills/`. | Root documents use Markdown. Executable packages use pnpm workspaces. | Follow the repository rules. |
 | `packages/` | Holds executable packages. | Holds reusable skill instructions. | Use the technology rules for each package. | Follow the Issue Fix Workflow. |
 | `skills/` | Holds reusable skill instructions, templates, and references as Markdown files only. | Contains scripts, executable programs, or other non-Markdown files, including Python, TypeScript, JavaScript, and shell scripts; holds repository-specific configuration. | Markdown (`.md`) files only, including all subfolders. | Make reusable skill changes here; link to executable tools from the Markdown instructions. |
 | `docs/` | Holds documentation for people and links to skill instructions. | Copies skill instructions. | Markdown. | Follow `docs_folder_system`. |

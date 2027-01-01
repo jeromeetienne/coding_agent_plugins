@@ -24,8 +24,12 @@
     "src/site/theme.js"
   ],
   "scripts": {
+    "?dev": "echo \"Start the development preview and restart on Symbiospec View source changes.\"",
     "dev": "tsx watch --clear-screen=false --include \"./src/**/*\" src/cli.ts",
-    "typecheck": "tsc --noEmit"
+    "?typecheck": "echo \"Check the Symbiospec View source types.\"",
+    "typecheck": "tsc --noEmit",
+    "?scripts-help": "echo \"List the Symbiospec View package scripts.\"",
+    "scripts-help": "npx npm-scripts-info"
   },
   "dependencies": {
     "bootstrap": "6.0.0-alpha.2",

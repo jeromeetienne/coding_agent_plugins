@@ -12,7 +12,27 @@ Start with [About Symbiospec](docs/about_symbio_spec/README.md), or explore the 
 
 Read the **[documentation website](https://jeromeetienne.github.io/coding_agent_plugin/)** or the [documentation overview](docs/README.md). The collection contains 17 skills: fifteen current skills, one draft skill, and one obsolete skill retained for existing projects. Installation currently selects individual skills; there is no plugin manifest.
 
-Use [Symbiospec View](packages/symbiospec-view/README.md) to generate HTML pages or preview a Symbiospec while editing.
+## Run Symbiospec View
+
+Symbiospec View opens a live browser preview or builds a static HTML site. You can run both commands from any directory with Node.js 22 or later and `npx`. The command fetches Symbiospec View directly from GitHub.
+
+**Start a live preview**
+
+```sh
+npx --allow-git=all --package="git+https://github.com/jeromeetienne/coding_agent_plugins.git#main::path:packages/symbiospec-view" -- \
+  symbiospec-view serve "/path/to/symbiospec"
+```
+
+Open the address printed in the terminal. The preview refreshes as you save changes. Press Ctrl+C to stop the preview.
+
+**Build a static site**
+
+```sh
+npx --allow-git=all --package="git+https://github.com/jeromeetienne/coding_agent_plugins.git#main::path:packages/symbiospec-view" -- \
+  symbiospec-view build "/path/to/symbiospec" --output "/path/to/site"
+```
+
+Use the absolute path to your Symbiospec folder. For a build, choose a new or empty output folder. See the [Symbiospec View README](packages/symbiospec-view/README.md) for supported formats and development commands.
 
 ## Choose skills
 
