@@ -4,6 +4,7 @@
 The standalone repository for shared workflow skills and Jérôme Étienne’s personal coding styles that other projects can install.
 
 ## Key Exports & Entry Points
+- [package.json](package.json): exposes the Symbiospec View executable for installs from the GitHub repository root.
 - [pnpm-workspace.yaml](pnpm-workspace.yaml): defines the executable package workspace.
 - [packages/](packages/CONTEXT.md): executable packages distributed separately from the workflow skills.
 - `skills/`: the skill folders, each with instructions for the coding agent in `SKILL.md` and an overview of its purpose for people in `README.md`.

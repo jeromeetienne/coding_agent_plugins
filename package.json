@@ -1,5 +1,27 @@
 {
   "name": "coding-agent-plugins",
   "private": true,
-  "packageManager": "pnpm@10.34.3"
+  "packageManager": "pnpm@10.34.3",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "symbiospec-view": "packages/symbiospec-view/cli.mjs"
+  },
+  "files": [
+    "packages/symbiospec-view/package.json",
+    "packages/symbiospec-view/cli.mjs",
+    "packages/symbiospec-view/src/**/*.ts",
+    "packages/symbiospec-view/src/site/theme.js"
+  ],
+  "dependencies": {
+    "bootstrap": "6.0.0-alpha.2",
+    "bootstrap-icons": "1.13.1",
+    "commander": "^14.0.0",
+    "github-slugger": "^2.0.0",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "tsx": "^4.21.0"
+  }
 }

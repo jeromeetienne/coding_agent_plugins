@@ -19,7 +19,7 @@ Symbiospec View opens a live browser preview or builds a static HTML site. You c
 **Start a live preview**
 
 ```sh
-npx --allow-git=all --package="git+https://github.com/jeromeetienne/coding_agent_plugins.git#main::path:packages/symbiospec-view" -- \
+npx --yes --allow-git=all --package=github:jeromeetienne/coding_agent_plugins#main -- \
   symbiospec-view serve "/path/to/symbiospec"
 ```
 
@@ -28,7 +28,7 @@ Open the address printed in the terminal. The preview refreshes as you save chan
 **Build a static site**
 
 ```sh
-npx --allow-git=all --package="git+https://github.com/jeromeetienne/coding_agent_plugins.git#main::path:packages/symbiospec-view" -- \
+npx --yes --allow-git=all --package=github:jeromeetienne/coding_agent_plugins#main -- \
   symbiospec-view build "/path/to/symbiospec" --output "/path/to/site"
 ```
 
